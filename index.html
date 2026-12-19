@@ -38,7 +38,7 @@
     --warn:#a03b2e;
   }
   .theme-btn{
-    position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+    position:fixed;top:16px;left:16px;width:44px;height:44px;border-radius:50%;
     background:var(--card);border:1.5px solid var(--line);cursor:pointer;
     font-size:19px;line-height:1;z-index:999;padding:0;
     display:flex;align-items:center;justify-content:center;
@@ -84,6 +84,19 @@
     font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.02rem;
     color:#ffcf70;margin:.9em 0 .2em;
   }
+  .vox-random{
+    position:relative;border:1px solid rgba(224,155,26,.35);border-radius:3px;
+    padding:20px 24px 14px;margin:1.1em 0 .1em;background:rgba(0,0,0,.28);
+  }
+  .vq-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#e09b1a;font-weight:800;margin-bottom:6px;font-family:-apple-system,"SF Pro Text","Segoe UI",sans-serif;}
+  .vq-text{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:#ffe1a3;}
+  .vq-text::before{content:"«";display:block;font-size:2.4rem;line-height:.55;color:#e09b1a;opacity:.5;margin:4px 0 8px;font-style:normal;}
+  .vq-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;}
+  .vq-who{font-size:.85rem;color:#cbbfa6;}
+  .vq-btn{background:transparent;border:1px solid rgba(224,155,26,.5);color:#ffcf70;border-radius:3px;padding:3px 12px;font-size:.8rem;cursor:pointer;font-family:Georgia,serif;white-space:nowrap;}
+  .vq-btn:hover{background:rgba(224,155,26,.15);}
+  .vq-fade{animation:vqfade .45s ease;}
+  @keyframes vqfade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
   .badge{
     display:inline-block;border:1.5px solid var(--gold);color:var(--gold-strong);
     border-radius:999px;padding:.15em .8em;font-size:.82rem;font-weight:700;margin:0 .4em .6em 0;
@@ -195,6 +208,8 @@
       padding:32px 16px 32px 24px;overflow-y:auto;
       background:var(--paper);border-right:1px solid var(--line);
     }
+    .toc{display:none;}
+    .theme-btn{top:26px;left:214px;}
     .wrap{margin-left:300px;margin-right:0;}
   }
   @media print{
@@ -205,7 +220,7 @@
     }
     body{background:#fff;font-size:12.5pt;}
     .theme-btn{display:none;}
-    .toc-rail,#readbar{display:none;}
+    .toc-rail,#readbar,.vq-btn{display:none;}
     .wrap{max-width:100%;margin:0;padding:0;}
     .lead-block{box-shadow:none;border:1px solid #999;}
     .figure,.phase,.rulebox,.law,.toc{break-inside:avoid;}
@@ -265,7 +280,14 @@
   <h1>Руководство адепта-одиночки</h1>
   <p class="motto">JITAFREE / IRONMAN: свой темп, свои руки, свой дом — и ни одной закупки в Джите.</p>
   <p>Для игрока, который уже понюхал пороха: пожил в ВХ, покопал в нулях, собрал зоопарк персонажей — и понял, что игра стала управлять им, а не наоборот. Этот документ — устав и карта пути для нового персонажа, который начинает с чистого листа.</p>
-  <p class="motto">«Император защищает» — а Джита пусть ждёт.</p>
+  <div class="vox-random">
+    <div class="vq-label">◉ Вокс-передача · цитата сеанса</div>
+    <blockquote class="vq-text" id="vqText">Император защищает — а Джита пусть ждёт.</blockquote>
+    <div class="vq-row">
+      <span class="vq-who" id="vqWho">— Девиз адепта-одиночки</span>
+      <button class="vq-btn" id="vqBtn" type="button" title="Показать другую цитату">⟳ ещё цитату</button>
+    </div>
+  </div>
 </div>
 
 <div class="toc">
@@ -823,6 +845,80 @@
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);
   upd();
+})();
+</script>
+
+<script>
+(function(){
+  var Q=[
+    ["Император защищает — а Джита пусть ждёт.","Девиз адепта-одиночки"],
+    ["Знание — сила, но минералы — вернее.","Литургия техножрецов верфи"],
+    ["Джита — это ересь, разлитая по ордерам.","Проповедь Отшельника ВХ"],
+    ["Император защищает, но страховку всё равно оформи.","Устав капсулёра, стих 4"],
+    ["От скана до капитала — путь святого.","JITAFREE, заповедь первая"],
+    ["В смерти долг не заканчивается — в клоне начинается заново.","Наставления о возрождении"],
+    ["Ересь начинается с покупки готового.","Кредо адепта-одиночки"],
+    ["Копай, пока горит лампа на ЭКУ.","Песнь майнера Мехатура"],
+    ["Пустой трюм — пустая душа.","Изречение Копаря"],
+    ["Болтер — аргумент; дроны — терпение.","Тактика Слуг Императора"],
+    ["Псайкер управляет марионетками. Адепт управляет собой.","Из писем Отшельника"],
+    ["Руда прощает всё, кроме лени.","Литургия астрогеологии"],
+    ["Каждый врек — чужая боль. Не лутай её.","Правила JITAFREE, строка четвёртая"],
+    ["Спроси у статики, куда она ведёт, — туда и жизнь.","Мудрость Хранителя Дыр"],
+    ["Газ — это дыхание мира. Дыши глубже, но в Инвулне.","Инструкции газового чтеца"],
+    ["Филамент обещает нули. Нули обещают ничего. Это честнее Джиты.","Записки Странника"],
+    ["Псайкер видит десять экранов. Император видит одного адепта — и доволен.","Притча о марионетках"],
+    ["Пока варп шумит, верфь работает.","Литургия ночной смены"],
+    ["Не всё, что варпается, враг. Но всё, что локает, — повод уйти.","Кодекс перехвата"],
+    ["Твоё тело — капсула. Твоя воля — корабль. Твоё имя — дневник.","Литания Адепта"],
+    ["Сварил — и самоуничтожил. Так говорили монахи-инженеры.","Хроника Аскезы"],
+    ["Джита видит твой ISK. Император видит твои руки.","Проповедь против Гидры"],
+    ["Тысяча ордеров не собьют штурмана, идущего своим курсом.","Изречение Штурмана"],
+    ["Очисти обзор от нейтралов — очистишь душу от страха.","Наставления Дозорного"],
+    ["Дрон без приказа — просто металл. Адепт без устава — просто ISK.","Афоризмы Хозяина Ханга"],
+    ["POCO берёт налог. Время берёт всё остальное. Веди дневник.","Планетарные кантикулы"],
+    ["Императору нужна пехота. Фронтиру — копатели. Копай.","Военный устав Тихого Часа"],
+    ["Еретик спешит. Адепт качает скиллы.","Кредо Очереди"],
+    ["Не молись на профит. Молись на процесс.","Литургия кайф-лупа"],
+    ["Слипер не прощает AFK. Император — тоже.","Предостережение в C3"],
+    ["Твой сосед по системе молчит. Молчи громче.","Устав Невидимки"],
+    ["Стойкость брони измеряется в секундах. Стойкость духа — в фазах.","Из Кодекса Танка"],
+    ["Верфь кормит всех. Джита кормит только себя.","Сравнительная литургия"],
+    ["Каждый ордер вне пятёрки — гвоздь в крышку саркофага Гидры.","Речения Торгомудрия"],
+    ["Император требует флот. Адепт выходит один — и этого достаточно.","Житие Одиночки"],
+    ["Лёд не тонет в памяти. Только в трюме.","Кантикулы Ледового Побоища"],
+    ["Проверь пины. Проверь D-скан. Проверь, что страх на месте.","Ритуал входа в систему"],
+    ["Даже Гидра была когда-то свежим персонажем.","Утешение Послушника"],
+    ["Локал — это псалтырь. Читай вслух, но не верь каждому слову.","Мудрость Дозорного"],
+    ["Кристаллы не тратятся. Расходуется только терпение.","Литургия лазерных оружейников"],
+    ["Клоны дорогие. Глупая смерть — дороже.","Наставления о возрождении, часть 2"],
+    ["Скверна Джиты смывается трудом в нулях.","Проповедь крещения рудой"],
+    ["Каждый свой сваренный модуль — маленькое чудо без пластика.","Записки Верфи"],
+    ["Не беги за таймером. Таймер сам догонит того, кто стоит на верфи.","Афоризмы пакетной смены"],
+    ["Атанор пылает — значит, кто-то не спит.","Ночная литургия лун"],
+    ["Сила — в вере. Вернее — в скиллах. Но и вера помогает.","Диалог Послушника с Вармастером"],
+    ["Демобилизация — не позор. Позор — вечный менеджмент марионеток.","Устав адепта, §11"],
+    ["Зарзах — испытание. Джита — искушение. Выбирай испытание.","Слова Паломника"],
+    ["Величайшая победа адепта — над собой в правом верхнем углу рынка.","Кодекс торгового воздержания"],
+    ["От скана до капитала. От капсулы до легенды. Император защищает.","Финальная литургия JITAFREE"]
+  ];
+  var t=document.getElementById('vqText'),w=document.getElementById('vqWho'),b=document.getElementById('vqBtn');
+  if(!t||!Q.length){return;}
+  var last=-1;
+  function show(i){
+    t.textContent=Q[i][0];
+    w.textContent='— '+Q[i][1];
+    t.classList.remove('vq-fade');w.classList.remove('vq-fade');
+    void t.offsetWidth;
+    t.classList.add('vq-fade');w.classList.add('vq-fade');
+  }
+  function pick(){
+    var i;
+    do{i=Math.floor(Math.random()*Q.length);}while(i===last&&Q.length>1);
+    last=i;show(i);
+  }
+  if(b){b.addEventListener('click',pick);}
+  pick();
 })();
 </script>
 
