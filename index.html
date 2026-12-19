@@ -59,8 +59,8 @@
   .wrap{max-width:880px;margin:0 auto;padding:64px 32px 110px;}
   h1{font-size:2.1rem;line-height:1.25;margin:.2em 0 .3em;font-weight:800;letter-spacing:.01em;}
   h2{
-    font-size:1.6rem;line-height:1.3;margin:2.9em 0 .7em;font-weight:800;
-    padding-top:.6em;border-top:3px solid var(--gold);
+    font-size:1.6rem;line-height:1.3;margin:2.8em 0 .8em;font-weight:800;
+    padding-top:1em;border-top:1px solid var(--gold);
   }
   h2 .num{
     display:inline-block;background:var(--gold);color:#fff;border-radius:3px;
@@ -109,14 +109,15 @@
   }
   .vox .who{display:block;margin-top:.5em;font-style:normal;font-size:.85rem;color:var(--ink-soft);font-family:inherit;}
   .rulebox{
-    background:var(--card);border:1.5px solid var(--line);border-radius:4px;
-    padding:24px 28px;margin:1.4em 0;
+    background:none;border:none;padding:0;margin:1.8em 0;
   }
-  .rulebox.gold{border-color:var(--gold);border-width:2px;}
-  .rulebox h4{margin:.2em 0 .6em;font-size:1.05rem;color:var(--gold-strong);}
+  .rulebox h4{
+    margin:0 0 .7em;font-size:.85rem;color:var(--gold-strong);
+    text-transform:uppercase;letter-spacing:.1em;
+  }
+  .rulebox.pull p{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.12rem;text-align:center;}
   .law{
-    background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--gold);
-    border-radius:0 4px 4px 0;padding:18px 26px;margin:1.1em 0;
+    padding:0;margin:0 0 1.25em;
     text-align:justify;hyphens:auto;-webkit-hyphens:auto;
   }
   .law b.tag{color:var(--gold-strong);}
@@ -162,28 +163,30 @@
   .step-head{display:flex;align-items:center;gap:12px;margin-bottom:.3em;}
   .step-head .s-title{font-weight:800;font-size:1.08rem;}
   .phase{
-    background:var(--card);border:1.5px solid var(--line);border-radius:4px;
-    padding:26px 30px;margin:1.5em 0;page-break-inside:avoid;
-    position:relative;padding-left:104px;
+    margin:2.2em 0;page-break-inside:avoid;
   }
   .phase::before{
-    content:attr(data-num);position:absolute;left:26px;top:16px;
-    font-family:Georgia,"Times New Roman",serif;font-size:3rem;line-height:1;
-    color:var(--gold);font-weight:700;
+    content:attr(data-num);float:left;
+    font-family:Georgia,"Times New Roman",serif;font-size:3.3rem;line-height:.95;
+    color:var(--gold);margin:6px 20px 0 0;
   }
-  .done-when{border-left:3px solid var(--gold);}
+  .phase h4{margin:0 0 .4em;}
+  .phase .ph-tag{display:none;}
   .phase h4{margin:.1em 0 .5em;font-size:1.15rem;}
   .phase .ph-tag{
     display:inline-block;background:var(--gold);color:#fff;border-radius:3px;
     font-size:.8rem;padding:.15em .6em;margin-bottom:.5em;font-weight:800;
   }
-  .done-when{background:var(--soft-bg);border-radius:3px;padding:14px 20px;margin:.7em 0;}
-  .done-when .dw-title{font-weight:800;color:var(--gold-strong);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;}
-  .note{
-    font-size:.92rem;color:var(--ink-soft);background:var(--soft-bg);border-radius:3px;
-    padding:14px 20px;margin:1em 0;
+  .done-when{
+    background:none;border:none;border-radius:0;
+    border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:1.1em 0 0;
   }
-  .figure{margin:2.2em 0;padding:26px;background:var(--card);border:1.5px solid var(--line);border-radius:4px;}
+  .done-when .dw-title{font-weight:700;color:var(--gold-strong);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .4em;}
+  .note{
+    font-size:.92rem;color:var(--ink-soft);background:none;border:none;border-radius:0;
+    border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:1em 0;
+  }
+  .figure{margin:2.2em 0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:4px;}
   .figure svg{width:100%;height:auto;max-width:100%;display:block;}
   .figure figcaption{font-size:.9rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
   .fig-box{fill:var(--card);stroke:var(--line);}
@@ -195,12 +198,12 @@
   .fig-arrow-dim{stroke:var(--gold-strong);}
   .fig-arrow-fill{fill:var(--gold);}
   .figure,.law,.rulebox,.phase,.toc,.pill,.note,.done-when{transition:background-color .25s ease,border-color .25s ease;}
-  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0;}
+  .pill-row{display:block;margin:1.2em 0;}
   .pill{
-    background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:12px 18px;
-    font-size:.92rem;flex:1 1 180px;
+    background:none;border:none;padding:0;margin:0 0 .8em;
+    font-size:1rem;
   }
-  .pill b{display:block;color:var(--gold-strong);}
+  .pill b{display:inline;color:var(--ink);margin-right:6px;}
   .gloss dt{font-weight:700;color:var(--gold-strong);margin-top:.55em;font-size:.97rem;}
   .gloss dd{margin:0 0 .5em 0;padding-left:0;font-size:.97rem;line-height:1.6;}
   @media (min-width:900px){
@@ -216,8 +219,6 @@
     body{font-size:18px;}
     .wrap{padding:28px 16px 60px;}
     .lead-block{padding:26px 22px;}
-    .phase{padding-left:16px;}
-    .phase::before{position:static;display:block;font-size:2rem;margin-bottom:4px;}
   }
   @media (min-width:1240px){
     .toc-rail{
@@ -422,7 +423,7 @@
 <div class="law"><b class="tag">§10 — Процедура изменений.</b> Правило можно изменить — письменно, в дневнике адепта, с датой. Задним числом нельзя; правило действует с момента записи.</div>
 <div class="law"><b class="tag">§11 — Выход.</b> Захотелось выйти — заверши текущую фазу и отпусти. Это не «провал», а «демобилизация». Устав существует ради кайфа, а не наоборот.</div>
 
-<div class="rulebox gold">
+<div class="rulebox gold pull">
   <h4>Дух закона — одной строкой</h4>
   <p style="margin:.2em 0">«Своё — руками. Чужое — по рыночной цене. Старое — заморожено. Свидетель — дневник.»</p>
 </div>
