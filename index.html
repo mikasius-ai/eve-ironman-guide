@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство адепта-одиночки — EVE Ironman/JITAFREE</title>
+</head>
+<body>
+<style>
+  :root{
+    --ink:#ece3d1;
+    --ink-soft:#a99b84;
+    --paper:#14110d;
+    --card:#201a13;
+    --gold:#d4a13c;
+    --gold-strong:#e2b558;
+    --amber:#e09b1a;
+    --line:#3a3223;
+    --soft-bg:#262019;
+    --th-bg:#2b2417;
+    --vox-ink:#cbbfa6;
+    --ok:#3d9464;
+    --warn:#c25a4a;
+  }
+  html.light{
+    --ink:#231f1a;
+    --ink-soft:#5c5348;
+    --paper:#faf6ee;
+    --card:#fffdf8;
+    --gold:#b8860b;
+    --gold-strong:#8a6205;
+    --amber:#d98d00;
+    --line:#e3d9c6;
+    --soft-bg:#f4efe2;
+    --th-bg:#f1e8d6;
+    --vox-ink:#4a3f2f;
+    --ok:#2e7d4f;
+    --warn:#a03b2e;
+  }
+  .theme-btn{
+    position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+    background:var(--card);border:1.5px solid var(--line);cursor:pointer;
+    font-size:19px;line-height:1;z-index:999;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.3);
+  }
+  body{transition:background-color .25s ease,color .25s ease;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:19px;
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:48px 28px 96px;}
+  h1{font-size:2.1rem;line-height:1.25;margin:.2em 0 .3em;font-weight:800;letter-spacing:.01em;}
+  h2{
+    font-size:1.6rem;line-height:1.3;margin:2.6em 0 .6em;font-weight:800;
+    padding-top:.6em;border-top:3px solid var(--gold);
+  }
+  h2 .num{
+    display:inline-block;background:var(--gold);color:#fff;border-radius:8px;
+    font-size:.85rem;padding:.15em .55em;margin-right:.6em;vertical-align:.15em;font-weight:700;
+  }
+  h3{font-size:1.22rem;margin:1.8em 0 .5em;font-weight:700;color:var(--gold-strong);}
+  p{margin:.7em 0;}
+  ul,ol{margin:.6em 0 .9em;padding-left:1.5em;}
+  li{margin:.35em 0;}
+  strong{font-weight:700;}
+  .lede{font-size:1.05rem;color:var(--ink-soft);}
+  a{color:var(--gold-strong);}
+  .lead-block{
+    background:linear-gradient(180deg,#241d14,#33281a);
+    color:#f4e9d2;border-radius:16px;padding:34px 34px 30px;margin:26px 0 40px;
+    box-shadow:0 8px 24px rgba(60,42,10,.18);
+  }
+  .lead-block h1{color:#ffd98d;margin-top:.1em;}
+  .lead-block p{color:#efe3c8;}
+  .lead-block .motto{
+    font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.02rem;
+    color:#ffcf70;margin:.9em 0 .2em;
+  }
+  .badge{
+    display:inline-block;border:1.5px solid var(--gold);color:var(--gold-strong);
+    border-radius:999px;padding:.15em .8em;font-size:.82rem;font-weight:700;margin:0 .4em .6em 0;
+    background:var(--card);
+  }
+  .vox{
+    background:var(--card);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;
+    padding:18px 22px;margin:1.6em 0;font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;color:var(--vox-ink);
+  }
+  .vox .who{display:block;margin-top:.5em;font-style:normal;font-size:.85rem;color:var(--ink-soft);font-family:inherit;}
+  .rulebox{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:20px 24px;margin:1.4em 0;
+  }
+  .rulebox.gold{border-color:var(--gold);border-width:2px;}
+  .rulebox h4{margin:.2em 0 .6em;font-size:1.05rem;color:var(--gold-strong);}
+  .law{
+    background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--gold);
+    border-radius:0 14px 14px 0;padding:16px 22px;margin:1.1em 0;
+  }
+  .law b.tag{color:var(--gold-strong);}
+  .check{
+    list-style:none;padding-left:0;counter-reset:chk;
+  }
+  .check li{
+    position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line);
+    counter-increment:chk;
+  }
+  .check li::before{
+    content:"";position:absolute;left:0;top:12px;width:24px;height:24px;
+    border:2.5px solid var(--gold);border-radius:7px;background:var(--card);
+  }
+  .check li::after{
+    content:counter(chk);position:absolute;left:8px;top:13px;font-size:.8rem;
+    color:var(--gold-strong);font-weight:800;
+  }
+  table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95rem;}
+  th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--th-bg);font-weight:700;}
+  .tbl-scroll{overflow-x:auto;margin:1.2em 0;}
+  .tbl-scroll table{margin:0;min-width:560px;}
+  .kicker{
+    text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:800;
+    color:var(--gold-strong);margin:2.4em 0 .2em;
+  }
+  .toc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:24px 30px;margin:1.5em 0;}
+  .toc ol{margin:.4em 0 0;padding-left:1.6em;}
+  .toc a{text-decoration:none;}
+  .step{margin:1.2em 0;}
+  .step .s-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;
+    font-weight:800;margin-right:.6em;font-size:.95rem;flex:none;
+  }
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:.3em;}
+  .step-head .s-title{font-weight:800;font-size:1.08rem;}
+  .phase{
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:20px 26px;margin:1.5em 0;page-break-inside:avoid;
+  }
+  .phase h4{margin:.1em 0 .5em;font-size:1.15rem;}
+  .phase .ph-tag{
+    display:inline-block;background:var(--gold);color:#fff;border-radius:8px;
+    font-size:.8rem;padding:.15em .6em;margin-bottom:.5em;font-weight:800;
+  }
+  .done-when{background:var(--soft-bg);border-radius:10px;padding:12px 18px;margin:.7em 0;}
+  .done-when .dw-title{font-weight:800;color:var(--gold-strong);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;}
+  .note{
+    font-size:.92rem;color:var(--ink-soft);background:var(--soft-bg);border-radius:10px;
+    padding:12px 18px;margin:1em 0;
+  }
+  .figure{margin:2em 0;padding:22px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;}
+  .figure svg{width:100%;height:auto;max-width:100%;display:block;}
+  .figure figcaption{font-size:.9rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
+  .fig-box{fill:var(--card);stroke:var(--line);}
+  .fig-box-gold{stroke:var(--gold);}
+  .fig-box-dark{fill:#241d14;stroke:#241d14;}
+  .fig-txt{fill:var(--ink);}
+  .fig-sub{fill:var(--ink-soft);}
+  .fig-arrow{stroke:var(--gold);}
+  .fig-arrow-dim{stroke:var(--gold-strong);}
+  .fig-arrow-fill{fill:var(--gold);}
+  .figure,.law,.rulebox,.phase,.toc,.pill,.note,.done-when{transition:background-color .25s ease,border-color .25s ease;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0;}
+  .pill{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;
+    font-size:.92rem;flex:1 1 180px;
+  }
+  .pill b{display:block;color:var(--gold-strong);}
+  .gloss dt{font-weight:800;color:var(--gold-strong);margin-top:.9em;}
+  .gloss dd{margin:.1em 0 0 0;padding-left:1.2em;}
+  .src{font-size:.9rem;color:var(--ink-soft);}
+  .footer-note{margin-top:4em;font-size:.9rem;color:var(--ink-soft);border-top:1.5px solid var(--line);padding-top:1.2em;}
+  @media (max-width:640px){
+    body{font-size:17.5px;}
+    .wrap{padding:28px 16px 60px;}
+    .lead-block{padding:26px 22px;}
+  }
+  @media print{
+    :root{
+      --ink:#231f1a;--ink-soft:#5c5348;--paper:#fff;--card:#fff;
+      --gold:#b8860b;--gold-strong:#8a6205;--amber:#d98d00;--line:#e3d9c6;
+      --soft-bg:#f4efe2;--th-bg:#f1e8d6;--vox-ink:#4a3f2f;
+    }
+    body{background:#fff;font-size:12.5pt;}
+    .theme-btn{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    .lead-block{box-shadow:none;border:1px solid #999;}
+    .figure,.phase,.rulebox,.law,.toc{break-inside:avoid;}
+    h2{break-after:avoid;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+
+<button id="themeToggle" class="theme-btn" type="button" aria-label="Переключить тему" title="Тема: сейчас тёмная → клик для светлой">☀️</button>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{if(localStorage.getItem('adept-theme')==='light'){root.classList.add('light');}}catch(e){}
+  var b=document.getElementById('themeToggle');
+  function paint(){
+    var light=root.classList.contains('light');
+    b.textContent=light?'🌙':'☀️';
+    b.title=light?'Тема: сейчас светлая → клик для тёмной':'Тема: сейчас тёмная → клик для светлой';
+  }
+  paint();
+  b.addEventListener('click',function(){
+    root.classList.toggle('light');
+    try{localStorage.setItem('adept-theme',root.classList.contains('light')?'light':'dark');}catch(e){}
+    paint();
+  });
+})();
+</script>
+
+<div class="wrap">
+
+<div class="lead-block">
+  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">EVE Online</span>
+  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Ironman</span>
+  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Режим «Без Джиты»</span>
+  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Соло-забег</span>
+  <h1>Руководство адепта-одиночки</h1>
+  <p class="motto">JITAFREE / IRONMAN: свой темп, свои руки, свой дом — и ни одной закупки в Джите.</p>
+  <p>Для игрока, который уже понюхал пороха: пожил в ВХ, покопал в нулях, собрал зоопарк персонажей — и понял, что игра стала управлять им, а не наоборот. Этот документ — устав и карта пути для нового персонажа, который начинает с чистого листа.</p>
+  <p class="motto">«Император защищает» — а Джита пусть ждёт.</p>
+</div>
+
+<div class="toc">
+  <div class="kicker">Оглавление</div>
+  <ol>
+    <li><a href="#ch0">Как читать этот документ</a></li>
+    <li><a href="#ch1">Пересборка духа: зачем ironman</a></li>
+    <li><a href="#ch2">Устав адепта: правила режима</a></li>
+    <li><a href="#ch3">Инкубатор: создание адепта</a></li>
+    <li><a href="#ch4">Первая седмица</a></li>
+    <li><a href="#ch5">Экономика вне Джиты</a></li>
+    <li><a href="#ch6">Кайф-лупы: ритм игры</a></li>
+    <li><a href="#ch7">Скилл-путь самодостаточника</a></li>
+    <li><a href="#ch8">Выбор дома: развилка</a></li>
+    <li><a href="#ch9">Экспедиция в нули</a></li>
+    <li><a href="#ch10">Лестница адепта: фазы и цели</a></li>
+    <li><a href="#ch11">Демобилизация зоопарка</a></li>
+    <li><a href="#ch12">Ритм, дневник, продление</a></li>
+    <li><a href="#appa">Приложение А: плакат правил</a></li>
+    <li><a href="#appb">Приложение Б: словарь адепта</a></li>
+    <li><a href="#appc">Приложение В: источники</a></li>
+  </ol>
+</div>
+
+<!-- ============ CH 0 ============ -->
+<h2 id="ch0"><span class="num">0</span>Как читать этот документ</h2>
+<p class="lede">Документ состоит из трёх слоёв: <strong>устав</strong> (правила, которые ты сам себе поставил), <strong>карта</strong> (путь по фазам с проверяемыми целями) и <strong>справка</strong> (механики, цифры и словарь). Справку можно не читать целиком — она для lookup'а, когда «а как это делается».</p>
+<ul>
+  <li><strong>Если времени мало:</strong> прочитай главу 2 (устав) и главу 10 (лестница) — этого хватит, чтобы начать.</li>
+  <li><strong>Если идёшь по пути:</strong> держи открытым чек-лист текущей фазы — отмечай сделанное.</li>
+  <li><strong>Все числа в справке</strong> — из проверенных источников (ссылки в приложении В); где источник не даёт точности, помечено «приблизительно».</li>
+</ul>
+<div class="note">Правила в этом документе — не догма CCP и не официальный гайд. Это самоограничения, которые ты выбрал сам и можешь менять сам — по процедуре из §10 устава.</div>
+
+<!-- ============ CH 1 ============ -->
+<h2 id="ch1"><span class="num">1</span>Пересборка духа: зачем ironman</h2>
+<div class="vox">«Мне всё не покидает мысль о том, что не я управляю игрой, а игра управляет мной!»
+  <span class="who">— Eveokado, локал, 2026-12-19</span>
+</div>
+<p>Ironman в EVE — не официальный режим и не челлендж с судьями. Это <strong>договор с самим собой</strong>: новый персонаж, который добирается до всего своими руками. Не «эффективно», не «как меты» — а <strong>своим темпом и своим умом</strong>.</p>
+<h3>Что это даёт</h3>
+<ul>
+  <li><strong>Смысл каждому часу.</strong> Есть устав и лестница фаз — не «шляешься по космосу», а идёшь по пути, где каждая ступенька проверяема.</li>
+  <li><strong>Возвращение кайфа открытия.</strong> То, что для 40-миллионника — рутина (накопать, сварить, залететь), для адепта — событие с историей.</li>
+  <li><strong>Одна игра вместо менеджмента.</strong> ПСАЙКЕР управляет марионетками; адепт — летает. Сессия касается одного персонажа, и это он.</li>
+  <li><strong>Навык без костылей.</strong> Знания, набитые на голодном пайке, не выветриваются.</li>
+</ul>
+<h3>Чего этот режим <em>не</em> обещает</h3>
+<ul>
+  <li>Максимального ISK/час. Доход будет скромнее твоего конвейера — это осознанная цена.</li>
+  <li>Спидрана. «В своём темпе» — часть устава, а не капитуляция.</li>
+  <li>Понтов перед сообществом. Свидетель — один: ты сам (ну и дневник адепта).</li>
+</ul>
+<p>Ты не первый. В 2020-м Лукас Келл опубликовал «EVE Online Ironman Challenge» — «играть с минимумом контакта с игроками»: рынок только с NPC, без контрактов, флотов и альтов. В 2024-м — «Cruzakh Challenge»: от корвета до фракционного крейсера, без карьерки и наград за логин, финал — полёт в Зарзах. И в том же 2024-м на русском языке стартовал JITAFREE — «игра вне рынка, от скана до капитала»: 110+ выпусков главной серии и целая обучающая серия Либрариум. Все — на доверии, без судей: свидетель один. Устав этого документа опирается на все три традиции.</p>
+<div class="vox">«ДА СЛОЖНО БЫТЬ ВЕГАНОМ… АЛИСА ПОЧЕМУ КАКТУС КАЛЮЧИЙ… ПОТОМУ ЧТО ОН ВКУСНЫЙ»
+  <span class="who">— MEXAHUKYM, о вкусе самодостаточности, 2026-12-19</span>
+</div>
+
+<!-- ============ CH 2 ============ -->
+<h2 id="ch2"><span class="num">2</span>Устав адепта: правила режима</h2>
+<p class="lede">Уровень, выбранный для этого забега: <strong>«Без Джиты»</strong>. Свобода торговли сохраняется, но Большая пятёрка закрыта, а дух режима — самодостаточность. Пункт устава можно переписать — но по процедуре §10, письменно и без задним числом.</p>
+<div class="note">Честная оговорка: готового свода «без Джиты» в сообществе EVE не существует. Есть три опорные точки: правила канала JITAFREE (2024) — полная торговая самоизоляция; «Ironman Challenge» Лукаса Келла (2020) — рынок только с NPC, без контрактов и флотов; «Cruzakh Challenge» (2024) — жёсткий solo self-found без карьерки и наград. Твой уровень — авторская адаптация: легче канона по рынку, честнее по духу. Ссылки — в приложении В.</div>
+<div class="rulebox gold">
+  <h4>Правила JITAFREE — дословно (у каждого выпуска главной серии канала)</h4>
+  <ul>
+    <li>АЛЬФА АККАУНТ (БЕЗ 1КК СП)</li>
+    <li>НЕ ТОРГУЮ С ИГРОКАМИ (ТОЛЬКО ПЛЕКСЫ ДЛЯ ОМЕГИ)</li>
+    <li>ИСПОЛЬЗУЮ ИНФРАСТРУКТУРУ ИГРОКОВ (ЦИТАДЕЛИ, ПЛАНЕТАРНЫЕ ОФИСЫ)</li>
+    <li>ВРЕКИ ИГРОКОВ НЕ ЛУТАЮ</li>
+  </ul>
+  <p class="src" style="margin:.4em 0 0">Формулировки от первого лица — это личный челлендж автора канала, а не устав для подписчиков. Философия канала: «Игра вне рынка. Всё создаётся своими руками: от руды до финального модуля… От скана до капитала».</p>
+</div>
+<div class="rulebox">
+  <h4>Кольца строгости (если станет легко)</h4>
+  <ul>
+    <li><strong>Кольцо 0 — «Без Джиты»</strong> (текущее): рынок игроков разрешён, кроме Большой пятёрки.</li>
+    <li><strong>Кольцо 1 — «Своими руками»:</strong> покупки только у NPC (NPC-ордера, вендоры, LP-store); продавать игрокам можно.</li>
+    <li><strong>Кольцо 2 — «JITAFREE»:</strong> не торгую с игроками вовсе — только плексы для Омеги; инфраструктура игроков разрешена; вреки игроков не лутаю; Alpha-старт без SP-инъекций.</li>
+    <li><strong>Кольцо 3 — «Канон»:</strong> всё из Кольца 2, плюс — без контрактов, HyperNet, флотов и чужих корп (Лукас Келл); опционально пермейз: под, пойманный под таймером агрессии игрока, биомассится вместе со всем имуществом.</li>
+  </ul>
+  <p class="src" style="margin:.4em 0 0">Переход кольца вверх или вниз — письменно, в дневнике; действует с даты записи.</p>
+</div>
+
+<div class="law"><b class="tag">§1 — Чистый лист.</b> Забег ведёт один персонаж. Старый «зоопарк» (СП-ферма, копатели, запасные, основа) заморожен: <strong>не логинится, не передаёт адепту ничего</strong> — ни ISK, ни корабли, ни фиты, ни «бесплатные» контракты, ни SKIN'ы. Адепт получает только то, что заработал сам. Стартовый капитал — канонический: <strong>корвет и 5000 ISK</strong>, больше ничего.</div>
+<div class="law"><b class="tag">§2 — География рынка.</b> Запрещены покупки и продажи в Большой пятёрке: <b>Jita IV — Moon 4 — Caldari Navy Assembly Plant, Amarr VIII (Oris) — Emperor Family Academy, Dodixie IX — Moon 20 — Federation Navy Assembly Plant, Rens VI — Moon 8 — Brutor Tribe Treasury, Hek VIII — Moon 12 — Boundless Creation Factory</b> (коротко: Jita 4-4, Amarr (Oris), Dodixie, Rens, Hek). Весь остальной рынок открыт: региональные станции, NPC-вендоры, LP-store. Джита существует — для чужих историй.</div>
+<div class="law"><b class="tag">§3 — Свои руки.</b> Что можешь добыть/сварить сам — делай сам. Рынок — для того, чего сделать не можешь, и для распродажи выхлопа. Цель не «запретить магазин», а вернуть игре вкус «сам».</div>
+<div class="law"><b class="tag">§4 — Помощь.</b> Принимать ценные предметы и ISK от других игроков — нельзя. Наставничество, советы, ссылки, фиты «на словах» — можно. Вступить в корпу можно, когда созреешь; корп-халява (бесплатные корабли, «поставь и не думай») — нет.</div>
+<div class="law"><b class="tag">§5 — Информационные инструменты.</b> EVE University, EVE Academy, фиты из интернета, калькуляторы — разрешены. Знание — не имущество.</div>
+<div class="law"><b class="tag">§6 — Подписка и PLEX.</b> Omega — экономика забега не считает: это вопрос вне игры. А вот PLEX, купленный за заработанный адептом ISK, — это твой доход в действии: разрешён. Масштаб для понимания: 500 PLEX на месяц Омеги ≈ 2,5–2,6 млрд ISK (снимок рынка 2026-12-19) — «Омега из заработанного» это гранд-цель поздних фаз, а не месячная рутина; не позволяй ей превратиться во вторую работу. <em>(Серые зоны вокруг PLEX — см. §9.)</em></div>
+<div class="law"><b class="tag">§7 — Скилл-инжекторы.</b> Инжекторы из New Eden Store — запрещены (канон Лукаса Келла). Инжекторы, «заработанные» в игре, — серая зона с прецедентом в сообществе: на этом забеге <strong>запрещены до фазы IV</strong>, дальше — решение с записью в дневник. СП набиваются честно — их и вспоминать «вкусно».</div>
+<div class="law"><b class="tag">§8 — Серые зоны.</b> Контракты с игроками: разрешены как рыночный инструмент — по рыночной цене, без «дружественных» скидок с чужого плеча. Подарки незнакомцев: нельзя. Лавка альта: нельзя (см. §1). Мультибокс: нет — это сольный забег.</div>
+<div class="law"><b class="tag">§9 — Тест подлинности.</b> Перед сомнительным действием спроси: «Мог бы этот предмет/эти ISK появиться у свежего незнакомого мне персонажа без внешней помощи?» Да — можно. Нет — нельзя. Если сомнение осталось — это «нет».</div>
+<div class="law"><b class="tag">§10 — Процедура изменений.</b> Правило можно изменить — письменно, в дневнике адепта, с датой. Задним числом нельзя; правило действует с момента записи.</div>
+<div class="law"><b class="tag">§11 — Выход.</b> Захотелось выйти — заверши текущую фазу и отпусти. Это не «провал», а «демобилизация». Устав существует ради кайфа, а не наоборот.</div>
+
+<div class="rulebox gold">
+  <h4>Дух закона — одной строкой</h4>
+  <p style="margin:.2em 0">«Своё — руками. Чужое — по рыночной цене. Старое — заморожено. Свидетель — дневник.»</p>
+</div>
+
+<!-- ============ CH 3 ============ -->
+<h2 id="ch3"><span class="num">3</span>Инкубатор: создание адепта</h2>
+<p class="lede">Новый персонаж, амаррец. Амарр — классика одиночки: лазеры без боезапаса, броня, и атмосфера «святого воинства» — сам видишь, какой эпос попёр в локале :)</p>
+
+<div class="step">
+  <div class="step-head"><span class="s-num">1</span><span class="s-title">Раса: Amarr Empire</span></div>
+  <p>Лазеры не требуют патронов (только кристаллы, которые почти не расходуются) — меньше логистики для одиночки. Броневой танк прост и предсказуем. Боевая лестница корпуса по корпусу: Punisher → Coercer → Omen → Harbinger — от фрегата до батлкруизера, всё на амаррских лазерах.</p>
+</div>
+<div class="step">
+  <div class="step-head"><span class="s-num">2</span><span class="s-title">Старт: Exordium или классика</span></div>
+  <p>С июня 2026 (Cradle of War, v23.02) новорождённые стартуют в нейтральном регионе <strong>Exordium</strong>: 12 систем, 1.0 сек, PvP полностью выключен. Цена комфорта: награды миссий −20% ISK/LP, рыночные сборы +5%, руда «Grade 0», набор карьерных агентов урезан (только L1/L2 по безопасности и добыче). Выход — одноразовые шипкастеры; для амаррского пути — <strong>Ichorah → Mehatoor</strong>, сердце Империи. Классические школы амаррца (для справки): Deepari II — Imperial Academy (Domain), Pasha VII — Moon 3 — Royal Amarr Institute School (Tash-Murkon), Conoban VII — Moon 8 — Hedion University (Kor-Azor).</p>
+  <div class="note">Механика свежая — детали подтверждает только игра. Практичный план: в Exordium пройти вводные тюториалы, затем шипкастер в Мехатоор — и дальше по маршруту главы 4.</div>
+</div>
+<div class="step">
+  <div class="step-head"><span class="s-num">3</span><span class="s-title">Первые настройки</span></div>
+  <p>Автоскан-пины на обзор (D-scan всегда открыт), вкладки обзора «быстрая навигация», лог адепта — файл, куда пишешь даты и решения (см. главу 12). Скилл-очередь заполнить сразу — она работает и оффлайн.</p>
+</div>
+<div class="note">Имя персонажа — ты сам мастер слов (Arazu-01..03 тому свидетель). Пусть будет имя, которое приятно видеть в логах десять месяцев.</div>
+<div class="note">Канон JITAFREE суровее: старт на Alpha без SP-инъекций — «АЛЬФА АККАУНТ (БЕЗ 1КК СП)». Твой устав подписку не ограничивает (§6) — но если захочешь остроты, Alpha-месяц в начале забега окажется самым «вкусным» пайком.</div>
+
+<!-- ============ CH 4 ============ -->
+<h2 id="ch4"><span class="num">4</span>Первая седмица</h2>
+<p class="lede">Задача недели — не «заработать», а <strong>войти в ритм</strong>: карьерные агенты, первые короны ISK, первый самофиченный корабль. Формула каждого шага: берём X — делаем Y — получаем Z.</p>
+
+<div class="step">
+  <div class="step-head"><span class="s-num">1</span><span class="s-title">Карьерные агенты: пять школ ремесла</span></div>
+  <p>Пять цепочек: Explorer, Enforcer, Soldier of Fortune, Industrialist — Entrepreneur, Industrialist — Producer. В каждой — по 10 миссий; все пять агентов сидят в одной станции-локации. Итог: <strong>~5–6 млн ISK</strong> наградами + корабли и скиллбуки (в том числе <strong>T1-дестроер</strong> и <strong>фракционный фрегат</strong>) + <strong>+7,5% фракционного standings</strong> — по 1,5% за каждую завершённую цепочку. Civilian-модули из первых наград хуже T1 — их выкидывают без сожаления.</p>
+  <p>Сверху — <strong>AIR Career Program</strong>: 188 целей в четырёх категориях, по 2 500 ISK за каждый пункт прогресса — около <strong>10 млн ISK</strong> суммарно — и до <strong>750 000 SP</strong> бонусами за категории. AIR Expert-системы (за каждую завершённую цепочку) активируй осознанно: живут 3 дня.</p>
+</div>
+<div class="step">
+  <div class="step-head"><span class="s-num">2</span><span class="s-title">Первый доход руками</span></div>
+  <p><strong>Копка:</strong> бесплатный Venture выдаётся во второй миссии Producer-цепочки; летает после ~25 минут трейнинга (Spaceship Command I). Полный трюм — ~500–700 тыс. ISK руды; потолок соло-копки в хай-секе — порядка 10 млн ISK/час (реально меньше — и не надо). Амаррская четвёрть руд: Veldspar и Scordite во всех поясах, Pyroxeres добавляется в системах 0.9–0.5.</p>
+  <p><strong>Боёвка:</strong> L1 security-миссии на фрегате у амаррских агентов. LP-формула: base × (1.6288 − sec) × (1 + 0.1 × Security Connections) — поэтому уже в первую неделю ставь <strong>Security Connections I</strong>: +10% LP за уровень. Правило кошелька: LP тратим по курсу «не дешевле 1 000 ISK за LP».</p>
+</div>
+<div class="step">
+  <div class="step-head"><span class="s-num">3</span><span class="s-title">Первый самофиченный корабль</span></div>
+  <p>Берём бесплатный Punisher из карьерки — ставим фиты сами, по своему решению: 125-мм или 150-мм лазеры (дальность против урона), броня или подскок, кап-саппорты. Первый «свой» вклад — не купленный модуль, а осознанный выбор. Цель недели — Coercer: T1-дестроер выдаётся бесплатно в финале Soldier of Fortune.</p>
+</div>
+<div class="step">
+  <div class="step-head"><span class="s-num">4</span><span class="s-title">Скилл-очередь недели</span></div>
+  <p>Spaceship Command I → Venture уже в первый день. Далее: <strong>Mining IV + Astrogeology IV</strong> (по +5%/lvl к добыче), <strong>Gunnery V</strong> (дешёвый множитель темпа огня), <strong>Small Energy Turret III+</strong>, <strong>Controlled Bursts I–III</strong> (−5% капы за уровень — лазеры без капы просто трубы), <strong>Security Connections I</strong>. Ничего «на будущее» не учим — очередь короткая, значит живая.</p>
+</div>
+
+<div class="rulebox">
+  <h4>Чек-лист седмицы</h4>
+  <ul class="check">
+    <li>Все пять карьерных цепочек пройдены (~5–6 млн ISK + корабли + скиллбуки + 7,5% standings)</li>
+    <li>AIR-цели первых дней закрыты (≈10 млн ISK потенциала, копится по 2 500 ISK/CP)</li>
+    <li>Venture в деле: первый полный трюм руды вынесен на рефайн</li>
+    <li>Один корабль профичен своим решением (Punisher: лазеры, броня, кап)</li>
+    <li>Скилл-очередь заполнена на неделю вперёд</li>
+    <li>Дневник адепта открыт: запись №1</li>
+    <li>Большая пятёрка не посещена ни разу :)</li>
+  </ul>
+</div>
+
+<!-- ============ CH 5 ============ -->
+<h2 id="ch5"><span class="num">5</span>Экономика вне Джиты</h2>
+<p class="lede">Без хабов торговля меняет характер: ты выбираешь <strong>свою станцию</strong>, живёшь на региональных рынках и превращаешь выхлоп в ISK там, где копаешь. Меньше ликвидности — больше осмысленности.</p>
+
+<h3>Поток самодостаточности</h3>
+<figure class="figure">
+  <svg viewBox="0 0 760 210" role="img" aria-label="Схема потока самодостаточности">
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L9,3 L0,6 Z" class="fig-arrow-fill"/>
+      </marker>
+    </defs>
+    <g font-size="15" class="fig-txt" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+      <rect class="fig-box" x="16" y="40" width="150" height="64" rx="12" stroke-width="2"/>
+      <text x="91" y="66" text-anchor="middle" font-weight="700">Руда / газ / лут</text>
+      <text class="fig-sub" x="91" y="88" text-anchor="middle">руками, в поле</text>
+      <line class="fig-arrow" x1="166" y1="72" x2="216" y2="72" stroke-width="2.5" marker-end="url(#arr)"/>
+      <rect class="fig-box" x="218" y="40" width="140" height="64" rx="12" stroke-width="2"/>
+      <text x="288" y="66" text-anchor="middle" font-weight="700">Рефайн</text>
+      <text class="fig-sub" x="288" y="88" text-anchor="middle">минералы</text>
+      <line class="fig-arrow" x1="358" y1="72" x2="408" y2="72" stroke-width="2.5" marker-end="url(#arr)"/>
+      <rect class="fig-box fig-box-gold" x="410" y="40" width="140" height="64" rx="12" stroke-width="2.5"/>
+      <text x="480" y="66" text-anchor="middle" font-weight="700">Верфь (BPO)</text>
+      <text class="fig-sub" x="480" y="88" text-anchor="middle">корабль / фиты / аммо</text>
+      <line class="fig-arrow" x1="550" y1="72" x2="600" y2="72" stroke-width="2.5" marker-end="url(#arr)"/>
+      <rect class="fig-box-dark" x="602" y="40" width="140" height="64" rx="12"/>
+      <text x="672" y="66" text-anchor="middle" font-weight="700" fill="#ffd98d">Ты летаешь</text>
+      <text x="672" y="88" text-anchor="middle" fill="#efe3c8">на своём</text>
+      <path class="fig-arrow-dim" d="M480,104 L480,150 L330,150" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="fig-sub" x="400" y="142" text-anchor="middle" font-size="13.5">излишки →</text>
+      <rect class="fig-box" x="150" y="128" width="180" height="52" rx="12" stroke-width="2"/>
+      <text x="240" y="150" text-anchor="middle" font-weight="700">Выхлоп → рынок</text>
+      <text class="fig-sub" x="240" y="170" text-anchor="middle">вне Большой пятёрки</text>
+      <path class="fig-arrow-dim" d="M150,154 L100,154 L100,110" fill="none" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <text class="fig-sub" x="96" y="128" text-anchor="end" font-size="13.5">ISK → реинвест</text>
+    </g>
+  </svg>
+  <figcaption>Кольцо: поле → рефайн → верфь → полёт; излишки уходят на рынок вне пятёрки и возвращаются ISK.</figcaption>
+</figure>
+
+<h3>Пять правил торговли вне хабов</h3>
+<ol>
+  <li><strong>Найди «свою станцию».</strong> Для амаррца — <strong>Tash-Murkon Prime II — Moon 1 — Kaalakiota Corporation Factory</strong> и <strong>Agil VI — Moon 2 — CONCORD Logistic Support</strong>: вторичные хабы, стабильно входящие в топ-10 рынка всей Евы. Твоя «джита», только скромнее и спокойнее: выбор станции — один раз, осознанно.</li>
+  <li><strong>Продавай пакетно.</strong> Выхлоп копится в анклаве и разом выносится на рынок — не бегать за каждым минералом. (Твоё же правило анти-ерунды.)</li>
+  <li><strong>LP — это NPC-магазин.</strong> Амаррский LP-store: лазерные кристаллы, Connections-скиллбуки, фракционные модули и боеприпасы. Курс самопроверки: оффер должен быть «не дешевле 1 000 ISK за LP» (проверяй калькулятором Fuzzwork или DaOpa). Умения Security/Distribution/Mining Connections дают +10% LP за уровень — дешёвый скилл, дорогая отдача.</li>
+  <li><strong>Контракты — по рыночной цене.</strong> Если на станции нет рынка, выноси лут контрактом — но по цене, за которую купил бы посторонний.</li>
+  <li><strong>Налоги помни всегда.</strong> SCC sales tax — <strong>7,5%</strong> с продаж (после повышения 2025-03); Accounting до V снижает до <strong>3,37%</strong> — первый торговый скилл в очереди. Broker fee на NPC-станциях: база 3%, Broker Relations V → 1,5% (жёсткий минимум 1%). На структурах игроков — 0,5% NPC-часть + сколько поставил владелец: читать перед доковкой.</li>
+  <li><strong>BPO — у NPC-продавцов.</strong> T1-оригиналы продаются на рынке NPC-ордерами (срок 300+ дней) в разделе Blueprints. Нет в твоём регионе — ищи в соседнем: их «рассыпали» по разным регионам намеренно.</li>
+</ol>
+
+<h3>Рефайн: из руды в минералы</h3>
+<p>База выхода на NPC-станциях — от 30 до 50% (проверяй станцию, прежде чем копить под неё руду). Скиллы добавляют: Reprocessing +3%/lvl, Reprocessing Efficiency +2%/lvl, рудный скилл +2%/lvl. Реалистичный коридор после первого месяца — <strong>63–65%</strong>; потолок на 50%-станции — около 70%. Налог станции — 5% при нулевых standings и падает до 0% на 6,67 standings с владельцем: ещё одна причина лелеять одну-единственную корпу-якорь (Imperial Academy в Domain — удобный кандидат). У структур игроков: цитадель 50%, Athanor 51%, Tatara 52%.</p>
+
+<!-- ============ CH 6 ============ -->
+<h2 id="ch6"><span class="num">6</span>Кайф-лупы: ритм игры</h2>
+<p class="lede">Кайф-луп — это цикл активности, который сам возвращает тебя в игру: копка, сканы, миссии, верфь. Режим живёт не «от цели до цели», а от смены до смены.</p>
+
+<div class="pill-row">
+  <div class="pill"><b>«Тихий час» — 30–60 мин</b>копка / сбор PI / рефайн. Фон, подкаст, космос шумит.</div>
+  <div class="pill"><b>«Смена» — 1–2 часа</b>боевая или разведывательная активность: миссии, си-сайты, аномальки.</div>
+  <div class="pill"><b>«Штурманский час» — 30 мин</b>сканы, планы, рынок вне пятёрки, очередь скиллов.</div>
+  <div class="pill"><b>«Верфь» — раз в N дней</b>сборка из своих материалов: корабль, фиты, дроны, аммо.</div>
+</div>
+
+<ul>
+  <li><strong>Одна сессия — один персонаж.</b> Старое правило анти-ерунды, теперь оно проще некуда: персонаж один.</li>
+  <li><strong>За таймерами производств не гоняться.</strong> Верфь запускает пакет и забывает — эпоха «догонялок за фабриками» осталась зоопарку.</li>
+  <li><strong>Конец смены — выхлоп на склад.</strong> Лут/руда/модули сносятся в одно место, чтобы пакетно уйти на рынок.</li>
+</ul>
+
+<!-- ============ CH 7 ============ -->
+<h2 id="ch7"><span class="num">7</span>Скилл-путь самодостаточника</h2>
+<p class="lede">Скиллы качаются в приоритете «что открывает следующий кайф-луп». Не спидран всех веток — очередь из 3–5 умений текущей фазы.</p>
+
+<ol>
+  <li><strong>Мининг-трек (фазы I–II):</strong> Mining Frigate I → Mining IV + Astrogeology IV (+40% к добыче) → Mining Barge I (баржа «после недели трейнинга», выход вдвое выше Venture) → дроны до V со временем (Mining Drone Operation +5%/lvl), CPU Management — когда появятся Mining Upgrades.</li>
+  <li><strong>Лазерный трек (фазы I–IV):</strong> Gunnery V, Small → Medium Energy Turret (+5% урона за уровень; пререквизиты Gunnery III, SET III). Саппорты: Controlled Bursts (−5% капы/lvl — «vital» для лазеров), Motion Prediction и Rapid Firing до IV, Sharpshooter под дальность, позже Surgical Strike. Корпуса: Punisher → Coercer → Omen → Harbinger; миссии: L1 — фрегат, L2 — крейсер, L3 — батлкруизер.</li>
+  <li><strong>Торговый минимум:</strong> Accounting (налог 7,5% → 3,37%), Broker Relations (3% → 1,5%), Marketing — когда надоест стоять у станции для ордеров.</li>
+  <li><strong>PI-трек (фаза III, только Omega):</strong> Remote Sensing I (без него нет скана) → Interplanetary Consolidation II–III (планета за уровень, максимум 6) → Command Center Upgrades I–II → Planetology / Advanced Planetology для точного скана планет.</li>
+  <li><strong>Индустрия (фазы II–IV):</strong> Industry и Production Efficiency — по мере появления BPO; Mass Production и Advanced Mass Production — когда верфь начнёт простаивать.</li>
+  <li><strong>Социальный бонус:</strong> Security Connections (LP +10%/lvl) и Connections — standings растут быстрее, налог рефайна тает.</li>
+</ol>
+<div class="note">Потолки Alpha, если решишь на месяц сесть на «скудный паёк» канона: миссии до L3, планетарки нет вовсе, Large Energy Turret не выше IV. Полный цикл самодостаточника — Omega-история.</div>
+
+<!-- ============ CH 8 ============ -->
+<h2 id="ch8"><span class="num">8</span>Выбор дома: развилка</h2>
+<p class="lede">Дом — это где адепт хранит склад, снаряжение и привычки. Выбор делается один раз на фазу V, но готовиться к нему стоит с самого начала. Сравнение — по проверенным механикам; цифры доходов — приближения из живых дневников, помечены «приблизительно».</p>
+
+<h3>Четыре двери</h3>
+<div class="tbl-scroll">
+<table>
+  <tr><th style="width:15%"></th><th>Хай-сек «фронтир»</th><th>Lowsec + FW</th><th>NPC-null</th><th>Вормхолы C1–C3</th></tr>
+  <tr><th>Вход</th><td>свободен — просто жить</td><td>стенды ≥ 0,0 и один клик в «Militia Office», мгновенно (24th Imperial Crusade)</td><td>гейты через лоу; Needlejack-филамент из хай-сека; Thera/Turnur по закладкам Signal Cartel</td><td>вход свободен всем; база (POS) — только от корпы: адепту нужна одноперсональная корпа или жизнь кочевника</td></tr>
+  <tr><th>Доход (прибл.)</th><td>копка ~10 млн/час — потолок; PI, индустрия; эксплор «низкая отдача»</td><td>поток LP: 10–45 тыс. за плекс, kill-бонусы (таблица может отставать от патчей 2023+)</td><td>L4-миссии ~200–300 млн/час на T3C (опытный пилот); майнинг «ужасен»</td><td>C1 эксплор ~30 млн за полчаса; C2 relic/data — 100+ млн с сайта; C3 выше, но опасней</td></tr>
+  <tr><th>Риск</th><td>ганк-точки: окрестности Джиты, Uedama, ice в Brapelille; глубокий тыл — тих</td><td>вечная война (включая хай-сек!), NPC-флоты врага, смерть неизбежна</td><td>«все враждебны, пока не доказана нейтральность»; дом легко вычислить</td><td>хантинг пробами, eviction-риск, коллапс дыры за спиной</td></tr>
+  <tr><th>Кому</th><td>копатель/индастриал, минимум риска</td><td>кто хочет маленькие корабли и PvP-прибыль</td><td>опытный соло-пилот с DST-логистикой и готовностью терять</td><td>терпеливый самодостаточник, готовый к сканам и потерям</td></tr>
+</table>
+</div>
+
+<h3>Двери в деталях</h3>
+<p><strong>Хай-фронтир.</strong> «Большая часть амаррского, минматарского и калдарского пространства безопасна… хай-сек, по большей части, пуст» — bittervet-мудрость с форума. Глубина: Tash-Murkon, Kador, Solitude. Бонус тихих систем: System Cost Index индустрии ниже там, где меньше строят. Минусы: реже рынок, дольше до вторичных хабов.</p>
+<p><strong>Lowsec + FW.</strong> Вступление мгновенное и соло; LP-магазин ополчения дешевле navy-магазинов (Apocalypse Navy Issue BPC: 250 000 LP у 24th IC против 600 000 LP у Amarr Navy). Обязательные знания: defensive plexing не платит (0 LP), таймер плекса 10–15 минут, клок запрещён в радиусе захвата (30 км), в enemy-controlled Rearguard/Command Ops не доковаться. Это «ступень в PvP» — смерть в лоу-секе часть пайка.</p>
+<p><strong>NPC-null.</strong> Шесть регионов с NPC-станциями, доковаться может любой: <strong>Syndicate</strong> (Intaki Syndicate), <strong>Outer Ring</strong> (ORE), <strong>Curse</strong>, <strong>Great Wildlands</strong>, <strong>Stain</strong>, <strong>Venal</strong> — плюс отдельные NPC-созвездия (38G6-L, U-7RBK и другие). Syndicate хвалят: много станций, L3–L4 агенты, «дом практически невозможно закэмпить». Осторожно, амаррцу: миссии пиратских фракций роняют имперские стенды — хай-сек начнёт относиться к тебе хуже.</p>
+<p><strong>Вормхолы.</strong> Твой любимый дом. Вход свободен; POS/цитадель — только от корпы (одноперсональная — 1 599 800 ISK, см. ниже) либо жизнь кочевником на mobile depot и secured containers — форумная практика подтверждает: выполнимо. Классы: C1 — 1 статик, C2 — обычно 2, C3 — 1. Relic/data-сайты C1–C3 — как нулевые, без слиперов; газ: Perimeter Reservoir в C1–C4; боёвка: C1 Perimeter-сайты, C2 Checkpoint/Hangar, C3 Fortification/Outpost. Эффекты системы проверяй до заселения: Wolf Rayet и Pulsar дружелюбны к фрегатам и БК, Cataclysmic Variable соло противопоказан (режет локальный ремонт). Живой дневник «Solo WH Nomad Journey» (2025–2026): C1 «недостаточна даже для одного активного пилота» — дом ставится в C2, C3 — риск eviction; рудо-добыча в C1 не оправдывает время.</p>
+
+<h3>Верфь адепта: своя корпа и T1-производство</h3>
+<p>Свою корпу адепт создаёт, когда созреет для дома с POS/цитаделью: <strong>1 599 800 ISK</strong> в кошельке + Corporation Management I + станция-кандидат в HQ. Однохеловая корпа легальна, ежемесячных платежей нет, налог ставится свой (даже 0%). Бонус безопасности: свежая корпа <strong>без своих структур не может получить war-dec вообще</strong> (а fee войны — 500 млн ISK/нед, 2026-09: почти никто не объявит и не оплатит). Производство: T1-BPO — у NPC-продавцов (ордера 300+ дней), цены от 100 тыс. ISK. Налоги джоб: 0,25% facility на NPC-станции + 4% SCC surcharge (+ до 10% у структур владельца). Предупреждение вики честное: многие T1-модули стоят дешевле себестоимости — критерий позиции: маржа ≥ ~10%, стабильный спрос, предмет дешевле 1% состояния корабля. Калькуляторы: eveiph.github.io, Capsuleers.app. Свои минералы «не бесплатны» — считай opportunity cost.</p>
+
+<h3>Как выбирать (три вопроса)</h3>
+<ol>
+  <li>Какой кайф-луп тянет больше всего — копка, плексы, миссии или сканы? Дом должен питать твой лучший луп, а не ломать его.</li>
+  <li>Сколько потерь в месяц — нормальный пай? Фронтир: ноль. FW: неизбежные. NPC-null и ВХ: планируемые.</li>
+  <li>Вывезет ли транспорт? Переезд — навык, см. ниже.</li>
+</ol>
+
+<h3>Правила переезда (транспорт)</h3>
+<ul>
+  <li><strong>«Безопасной ценности груза» не существует.</strong> Определи сумму, которую не страшно потерять в этом корпусе на этом маршруте, — и не превышай.</li>
+  <li><strong>Автопилот — никогда.</strong> Причина №1 гибели хаулеров. Варп руками на 0, insta-undock/dock закладки, intel по zKillboard/Dotlan. Маршрут Uedama (Jita–Amarr) — главная точка смертей системы.</li>
+  <li><strong>Корабль по грузу:</strong> дорогая мелочь (BPO, импланты) — Blockade Runner: 12–13 тыс. м³, алайн как фрегат, covert cloak — «выживает, потому что его не лочат». Переезд анклава — Deep Space Transport: 60 тыс. м³ + 50 тыс. fleet hangar (туда пакуются упакованные корабли), +2 warp core, нуллификатор. Типичный ганк против BR — альфа-удар Tornado/Naga/Talos; у DST танк осмысленнее.</li>
+</ul>
+<div class="note">Отсрочка — тоже решение: фаза V не обязана состояться в срок. Адепт, который честно копает на фронтире и копит, — всё ещё адепт по уставу.</div>
+
+<!-- ============ CH 9 ============ -->
+<h2 id="ch9"><span class="num">9</span>Экспедиция в нули</h2>
+<p class="lede">Отдельная глава про твой текущий эксперимент: жизнь соло в клаймовых нулях (Outer Passage и компании). Это не «дом по уставу», а сезонная экспедиция — с её правилами.</p>
+<ul>
+  <li><strong>Режим «нейтрал — значит невидим»:</strong> увидел в локале чужого — замер, ушёл с сетки, вернулся позже. Ты уже играешь так — и это правильная игра.</li>
+  <li><strong>Экспедиция опирается на свой транспорт:</strong> вход через филаменты с минимальным анклавом, всё ценное — компактное.</li>
+  <li><strong>Кайф-луп нулей:</strong> клаймовые аномальки → меркоцит → луны. Увидел смену хозяев — не влезай: «неразбериха полная» — это не твой конфликт.</li>
+  <li><strong>Вежливость к местным:</strong> написать в локал «я тут временно, мимо проходил» — стоит ноль ISK, а нервы макинавам бережёт :)</li>
+</ul>
+<div class="note">По уставу экспедиция не меняет правила: покупки — вне пятёрки, откуда бы ты ни летал. Джита из нулей не становится ближе.</div>
+
+<!-- ============ CH 10 ============ -->
+<h2 id="ch10"><span class="num">10</span>Лестница адепта: фазы и цели</h2>
+<p class="lede">Семь фаз. Каждая — с бинарными условиями «Done когда»: либо сделано, либо нет — без «ну почти». Темп задаёшь сам; устав лишь запрещает перескакивать через ступени.</p>
+
+<figure class="figure">
+  <svg viewBox="0 0 760 320" role="img" aria-label="Лестница фаз адепта">
+    <g font-size="14" class="fig-txt" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+      <rect class="fig-box" x="20"  y="252" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="110" y="273" text-anchor="middle" font-weight="700">I · Послушник</text>
+      <text class="fig-sub" x="110" y="292" text-anchor="middle">карьерка, первый доход</text>
+      <rect class="fig-box" x="120" y="212" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="210" y="233" text-anchor="middle" font-weight="700">II · Копарь</text>
+      <text class="fig-sub" x="210" y="252" text-anchor="middle">свой первый сваренный корабль</text>
+      <rect class="fig-box" x="220" y="172" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="310" y="193" text-anchor="middle" font-weight="700">III · Дробь и пламя</text>
+      <text class="fig-sub" x="310" y="212" text-anchor="middle">миссии L2-L3, первая PI-колония</text>
+      <rect class="fig-box" x="320" y="132" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="410" y="153" text-anchor="middle" font-weight="700">IV · Хозяин ханга</text>
+      <text class="fig-sub" x="410" y="172" text-anchor="middle">полный цикл «сам»</text>
+      <rect class="fig-box" x="420" y="92" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="510" y="113" text-anchor="middle" font-weight="700">V · Первый дом</text>
+      <text class="fig-sub" x="510" y="132" text-anchor="middle">выбор и переезд</text>
+      <rect class="fig-box" x="520" y="52" width="180" height="52" rx="10" stroke-width="2"/>
+      <text x="610" y="73" text-anchor="middle" font-weight="700">VI · Дальние земли</text>
+      <text class="fig-sub" x="610" y="92" text-anchor="middle">освоение дома</text>
+      <rect class="fig-box-dark" x="560" y="12" width="180" height="52" rx="10"/>
+      <text x="650" y="33" text-anchor="middle" font-weight="700" fill="#ffd98d">VII · Аскеза (по желанию)</text>
+      <text x="650" y="52" text-anchor="middle" fill="#efe3c8">гранд-ритуал завершения</text>
+    </g>
+  </svg>
+  <figcaption>Лестница адепта: ступени идут только снизу вверх и только по очереди.</figcaption>
+</figure>
+
+<div class="phase">
+  <span class="ph-tag">Фаза I</span>
+  <h4>Послушник</h4>
+  <p>Вход в ритм: карьерные агенты, первые короны, первый корабль под своим фитом.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>карьерные цепочки пройдены все доступные;</li>
+      <li>первая отметка в дневнике о заработанном руками;</li>
+      <li>один корабль — свой фит, своё решение;</li>
+      <li>седмица закрыта по чек-листу главы 4.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase">
+  <span class="ph-tag">Фаза II</span>
+  <h4>Копарь</h4>
+  <p>Добыча как ремесло: от руды до первого предмета, сваренного из своих минералов.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>фрегат/корабль текущей фазы сварен из минералов, накопанных адептом;</li>
+      <li>рефайн и верфь освоены (первая сборка через BPO);</li>
+      <li>первый ордер вне Большой пятёрки исполнен.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase">
+  <span class="ph-tag">Фаза III</span>
+  <h4>Дробь и пламя</h4>
+  <p>Боевой и планетарный контур: миссии на повышение, LP-store как магазин, первая PI-колония.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>доступ к миссиям уровня L3;</li>
+      <li>первая покупка за LP (скиллбук или корабль);</li>
+      <li>PI-колония работает полный цикл, выхлоп продан вне пятёрки.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase">
+  <span class="ph-tag">Фаза IV</span>
+  <h4>Хозяин ханга</h4>
+  <p>Полный цикл самодостаточности: аммо, дроны, фиты — из своих материалов.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>текущий корабль + полный фит + боезапас/дроны сварены адептом;</li>
+      <li>ни одной закупки в пятёрке за фазу;</li>
+      <li>склад и поток «выход → рынок → ISK» работает без напоминаний.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase">
+  <span class="ph-tag">Фаза V</span>
+  <h4>Первый дом</h4>
+  <p>Развилка главы 8 пройдена: дом выбран, переезд выполнен с минимальными потерями.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>выбор дома зафиксирован в дневнике с причинами;</li>
+      <li>анклав перенесён безопасным транспортом (по правилам главы о перевозке);</li>
+      <li>на новом месте работают базовые лупы: доход, склад, верфь.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase">
+  <span class="ph-tag">Фаза VI</span>
+  <h4>Дальние земли</h4>
+  <p>Освоение выбранного дома до уровня «здесь мне интересно без конца».</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>освоен главный источник дохода дома (си-сайты / аномальки / FW-фронтир — по выбору);</li>
+      <li>корабль уровня cruiser/battlecruiser сварен из материалов дома;</li>
+      <li>есть план на следующую фазу — или решение остаться.</li>
+    </ul>
+  </div>
+</div>
+<div class="phase" style="border-color:var(--gold);border-width:2px;">
+  <span class="ph-tag">Фаза VII</span>
+  <h4>Аскеза — гранд-ритуал (по желанию)</h4>
+  <p>В духе MEXAHUKYM'а: «СВАРЮ И САМОУНИЧТОЖУ». Высшая ступень — собрать из своих ресурсов большой корабль (battlecruiser/battleship по силам) и завершить забег ритуалом: сжечь, раздать, или — самое честное — просто залететь и рассказать историю в дневнике.</p>
+  <div class="done-when">
+    <div class="dw-title">Done, когда</div>
+    <ul>
+      <li>ритуал исполнен так, как записан в дневнике — без импровизаций;</li>
+      <li>в дневнике — финальная запись и вердикт: продолжение, пауза или демобилизация.</li>
+    </ul>
+  </div>
+  <p class="note">Аскеза — опция, не обязанность. Устав §11 действует всегда: демобилизация — это не провал.</p>
+</div>
+
+<!-- ============ CH 11 ============ -->
+<h2 id="ch11"><span class="num">11</span>Демобилизация зоопарка</h2>
+<p class="lede">Зоопарк замораживается, не расстреливается. Ни один персонаж не удаляется, ни один ISK не переводится — они просто перестают быть «тебой».</p>
+<h3>Как заморозить</h3>
+<ul>
+  <li><strong>Дата в дневнике.</strong> «С такого-то дня зоопарк заморожен» — единственный формальный акт.</li>
+  <li><strong>Не логиниться.</strong> Копатели, СП-ферма, запасные — ни один не входит в игру. Подписки: продлеваются или гаснут — это решение вне экономики забега, прими один раз.</li>
+  <li><strong>СП капает сам.</strong> Где подписки остались, SP копятся в фоне — «СП в банке», без участия твоего времени. Это не нарушение заморозки: время на это ты не тратишь.</li>
+  <li><strong>Правило одного окна.</strong> Смотри на зоопарк только через отчёты/дайджесты (ESI-обзор раз в месяц), не в клиенте. Дистанция сохраняет смысл.</li>
+</ul>
+<h3>Что делает заморозка с тобой</h3>
+<ul>
+  <li><strong>ПСАЙКЕР уходит.</strong> Менеджмент марионеток заканчивается: одна сессия — один персонаж, и это адепт.</li>
+  <li><strong>Совесть чиста.</strong> Ничего не удалено, ничего не распродано: если через полгода захочешь вернуться — зоопарк ждёт, нетронутый, как музей.</li>
+</ul>
+
+<!-- ============ CH 12 ============ -->
+<h2 id="ch12"><span class="num">12</span>Ритм, дневник, продление</h2>
+<h3>Дневник адепта</h3>
+<p>Один файл (или страница в заметках), три записи в неделю по одной строке: <strong>дата — что сделал — что решил — что дальше</strong>. Дневник — свидетель забега (§ устава: свидетель один) и склад истории для будущего пересказа: «а помнишь, как я первый свой панишер из копаного вельдспара сварил».</p>
+<h3>Свой темп — это механика, не лозунг</h3>
+<ul>
+  <li>Неделя = 2–4 смены. Меньше — тоже норм: режим не требует «оптимальной» плотности.</li>
+  <li>Очередь скиллов — на неделю вперёд, не на месяц: план короткий, значит живой.</li>
+  <li>Пропущенная неделя = пауза, не долг. Долгов перед собой режим не создаёт.</li>
+</ul>
+<h3>Сообщество JITAFREE</h3>
+<p>Канал живёт с 2024-06-29. Главная летсплей-серия — «JITAFREE.NПАРСЕК» (110+ выпусков «СОЛО ПРОИЗВОДСТВО»: копка в хаях/лоу/нулях, мунматы, лёд, ПОС в NPC-нулях, планетарка, Т2-производство, планы на Paladin). Обучающая серия — <strong>Либрариум</strong>. Новостная — «Картография». Боевая кампания — «Крестовый поход».</p>
+<ul>
+  <li><strong>Канал:</strong> <a href="https://www.youtube.com/@JITAFREE-g3c">youtube.com/@JITAFREE-g3c</a> · <strong>Telegram:</strong> <a href="https://t.me/jitafree">t.me/jitafree</a> · внутриигровой чат «JITAFREE» · вокс-передатчик ts3.mikasius.ru (твой же :)).</li>
+  <li><strong>Святое Воинство</strong> — PvP-крыло сообщества для Амаррского ополчения: сезонные кампании с фазами READY STATUS → WAR ORDERS → IMPERIAL SUPPORT → SUPPLY CORPS, квотами убийств («уничтожено безбожников: 30/150») и доктринными кораблями (Coercer/Dragoon Navy Issue, Slicer, Crucifier, Executioner, Arbitrator, Punisher, Tormentor, Dragoon). Естественный боевой контент для адепта с фазы VI: доктрина вся на амаррских лазерах — тому и учились.</li>
+  <li><strong>Либрариум как «учебники» по фазам</strong> — смотреть не залпом, а когда фаза открывает тему: чертежи и заводы (LIBRARIUM.1–3) — фаза II; планетарка (10–16) — фазы III–IV; сканирование (17) — путь к ВХ; основы фракционных войн (18) — развилка «дом». Там же: выживание в хаях/лоу (4–5), бубли и филаменты (6–9), фиты корабля (14).</li>
+  <li><strong>lorelingo.shizalab.ru</strong> — по рекомендации MEXAHUKYM'а, для понимания лора, который так перекликается с вахой.</li>
+</ul>
+
+<!-- ============ APP A ============ -->
+<h2 id="appa"><span class="num">А</span>Приложение А: плакат правил</h2>
+<p class="lede">Одна страница, которую можно распечатать и повесить рядом с монитором.</p>
+<div class="rulebox gold">
+  <h4>Устав адепта — плакат</h4>
+  <ol>
+    <li>Один персонаж. Старое — заморожено, ничего не берём.</li>
+    <li>Большая пятёрка закрыта: Jita, Amarr (Oris), Dodixie, Rens, Hek.</li>
+    <li>Своё — руками. Рынок — для невозможного и для выхлопа.</li>
+    <li>Подарки и халява — нет. Советы — да.</li>
+    <li>Сомневаешься — тест подлинности: «смог бы такой свежий незнакомец?»</li>
+    <li>Одна сессия — одна смена. За таймерами не гоняемся.</li>
+    <li>Фазы только по очереди. «Done» — бинарно.</li>
+    <li>Свидетель — дневник. Изменения правил — письменно.</li>
+    <li>Кайф — цель. Демобилизация — не провал.</li>
+    <li>Император защищает :)</li>
+  </ol>
+</div>
+
+<!-- ============ APP B ============ -->
+<h2 id="appb"><span class="num">Б</span>Приложение Б: словарь адепта</h2>
+<p class="lede">Жаргон — с расшифровкой, чтобы каждая встреченная реплика локала была читаема.</p>
+<dl class="gloss">
+  <dt>Ironman</dt><dd>самоограниченный забег с нового персонажа: всё добывается и варится своими руками, внешняя помощь запрещена уставом.</dd>
+  <dt>Пермейз</dt><dd>опция «перманентной смерти» из канона Лукаса Келла: под, потерянный под огнём игроков, биомассится вместе со всем имуществом.</dd>
+  <dt>Жита</dt><dd>в словаре JITAFREE — любое обращение к рынку игроков; лозунг «жита не используется — только плекс для Омеги».</dd>
+  <dt>ПАРСЕК</dt><dd>счётчик выпусков серий канала: «JITAFREE.110ПАРСЕК» — 110-й выпуск главной серии.</dd>
+  <dt>Либрариум</dt><dd>обучающая серия канала JITAFREE: чертежи, заводы, логистика, бубли, филаменты, скан, планетарка, фиты, основы фракционных войн.</dd>
+  <dt>Святое Воинство</dt><dd>ролевая кампания сообщества в Амаррском ополчении: фазы снабжения, квоты «уничтожено безбожников», доктрина амаррских лазерников.</dd>
+  <dt>Мунматы</dt><dd>moon materials — лунные материалы; отдельная магистраль добычи, «лунный календарь».</dd>
+  <dt>Бубли</dt><dd>варп-пузыри (bubbles) — так их зовут в Либрариуме.</dd>
+  <dt>Exordium</dt><dd>нейтральный стартовый регион (с июня 2026): 12 систем, PvP выключен, награды −20%, сборы +5%; выход — одноразовые шипкастеры (Ichorah → Mehatoor — амаррский путь).</dd>
+  <dt>Шипкастер</dt><dd>одноразовая «катапульта» из Exordium в имперское пространство.</dd>
+  <dt>AIR Career Program</dt><dd>система целей новичка: 2 500 ISK за пункт прогресса и до 750 000 SP бонусами — «пассивный доход первой недели».</dd>
+  <dt>JITAFREE</dt><dd>стиль игры «без Джиты, всё своими руками» — сообщество одноимённого канала; отсюда и устав этого документа.</dd>
+  <dt>Большая пятёрка</dt><dd>главные торговые хабы: Jita 4-4, Amarr VIII (Oris), Dodixie, Rens, Hek.</dd>
+  <dt>Кайф-луп</dt><dd>цикл активности, который сам возвращает в игру (копка, сканы, миссии, верфь).</dd>
+  <dt>Выхлоп</dt><dd>излишки производства и лута, идущие пакетом на рынок.</dd>
+  <dt>ПСАЙКЕР</dt><dd>игрок, управляющий множеством персонажей (психикер в терминах лора); в забеге адепт — не он.</dd>
+  <dt>Филамент</dt><dd>предмет-проводник, открывающий врата в дальний космос (нули и прочие земли) без обычных ворот.</dd>
+  <dt>Клаймовые</dt><dd>нулевые регионы под контролем клаймовых альянсов (в твоём случае — Outer Passage).</dd>
+  <dt>POCO</dt><dd>планетарный командный центр — станция на планете, через которую работает PI; налог POCO — часть экономики планетарки.</dd>
+  <dt>LP</dt><dd>очки лояльности от NPC-корпораций; магазин LP — легальный «NPC-рынок» вне уставных запретов.</dd>
+  <dt>BPO / BPC</dt><dd>чертёж-оригинал (купи раз — вари всегда) и чертёж-копия (ограниченное число прогонов).</dd>
+  <dt>D-scan</dt><dd>директор-скан — панель мгновенного обзора системы; глаза одиночки.</dd>
+  <dt>Си-сайт</dt><dd>боевая аномалия (combat site) с пиратскими флотами и шансом на дорогой лут.</dd>
+</dl>
+
+<!-- ============ APP C ============ -->
+<h2 id="appc"><span class="num">В</span>Приложение В: источники</h2>
+<p class="lede">Ссылки проверены 2026-12-19. Цифры в тексте даны по этим источникам; где точности нет — помечено «приблизительно».</p>
+<h3>Канон ironman-традиции (проверено 2026-12-19)</h3>
+<ul class="src">
+  <li>EVE Forums — «The EVE Online Ironman Challenge», автор Lucas Kell, 2020: <a href="https://forums.eveonline.com/t/the-eve-online-ironman-challenge/240831">forums.eveonline.com/t/the-eve-online-ironman-challenge/240831</a></li>
+  <li>EVE Forums — «The Cruzakh Challenge (Solo Self-Found EVE Ruleset)», 2024: <a href="https://forums.eveonline.com/t/the-cruzakh-challenge-solo-self-found-eve-ruleset/438105">forums.eveonline.com/t/the-cruzakh-challenge-solo-self-found-eve-ruleset/438105</a></li>
+  <li>EVE Forums — «Built a Solo Self-Found Zero Standings "Cold" Ironman Vedmak», 2025: <a href="https://forums.eveonline.com/t/built-a-solo-self-found-zero-standings-cold-ironman-vedmak/479931">forums.eveonline.com/t/built-a-solo-self-found-zero-standings-cold-ironman-vedmak/479931</a></li>
+  <li>EVE Forums — «Solo WH Nomad Journey» (Alpha-клон, соло-жизнь в ВХ), 2025–2026: <a href="https://forums.eveonline.com/t/solo-wh-nomad-journey/503057">forums.eveonline.com/t/solo-wh-nomad-journey/503057</a></li>
+  <li>EVE University wiki — Career Agents, New Player (стартовые стратегии, «The Blood-Stained Stars» ~15M ISK): <a href="https://wiki.eveuniversity.org/Career_agents">wiki.eveuniversity.org/Career_agents</a>, <a href="https://wiki.eveuniversity.org/New_Player">wiki.eveuniversity.org/New_Player</a></li>
+</ul>
+<h3>JITAFREE (проверено 2026-12-19)</h3>
+<ul class="src">
+  <li>Канал; описание «игра вне рынка… от скана до капитала»: <a href="https://www.youtube.com/@JITAFREE-g3c">youtube.com/@JITAFREE-g3c</a> (создан 2024-06-29)</li>
+  <li>«Правила JITAFREE» дословно — в описании каждого выпуска серии, начиная с «НАЧАЛО» (2024-07-01): <a href="https://www.youtube.com/watch?v=8rA5TJt42RU">youtube.com/watch?v=8rA5TJt42RU</a></li>
+  <li>Обучающая серия Либрариум: <a href="https://www.youtube.com/playlist?list=PL5ybwbH77_ZLxIIN4eESdnuW8k2hjzRtl">youtube.com/playlist?list=PL5ybwbH77_ZLxIIN4eESdnuW8k2hjzRtl</a></li>
+  <li>Кампания «Крестовый поход» (WARPBEACON): <a href="https://www.youtube.com/playlist?list=PL5ybwbH77_ZKe7lJ_4qoji_I4xNAOoZ6i">youtube.com/playlist?list=PL5ybwbH77_ZKe7lJ_4qoji_I4xNAOoZ6i</a></li>
+  <li>Telegram сообщества (там же указан вокс-передатчик ts3.mikasius.ru): <a href="https://t.me/jitafree">t.me/jitafree</a></li>
+</ul>
+<h3>Механики старта (проверено 2026-12-19)</h3>
+<ul class="src">
+  <li>EVE University wiki — ключевые страницы: <a href="https://wiki.eveuniversity.org/Career_Agents">Career_Agents</a> (5–6M ISK, +7,5% standings), <a href="https://wiki.eveuniversity.org/Exordium">Exordium</a> (старт-регион с июня 2026), <a href="https://wiki.eveuniversity.org/AIR_Career_Program">AIR_Career_Program</a> (~10M ISK, до 750K SP), <a href="https://wiki.eveuniversity.org/Asteroids_and_ore">Asteroids_and_ore</a>, <a href="https://wiki.eveuniversity.org/Reprocessing">Reprocessing</a>, <a href="https://wiki.eveuniversity.org/Trade_hubs">Trade_hubs</a> (точные имена хабов и вторичных станций), <a href="https://wiki.eveuniversity.org/Loyalty_points">Loyalty_points</a> (курс LP≥1000 ISK), <a href="https://wiki.eveuniversity.org/Faction_Warfare">Faction_Warfare</a>, <a href="https://wiki.eveuniversity.org/Forming_a_corporation">Forming_a_corporation</a> (создание 1 599 800 ISK), <a href="https://wiki.eveuniversity.org/War">War</a> (fee 500M ISK/нед), <a href="https://wiki.eveuniversity.org/Planetary_Interaction">Planetary_Interaction</a>, <a href="https://wiki.eveuniversity.org/Mining">Mining</a>, <a href="https://wiki.eveuniversity.org/Gunnery">Gunnery</a>, <a href="https://wiki.eveuniversity.org/Venture">Venture</a>, <a href="https://wiki.eveuniversity.org/Blueprints">Blueprints</a> (BPO у NPC-продавцов)</li>
+  <li>Support CCP — «Broker Fee and Sales Tax» (sales tax 7,5% → 3,37% с Accounting V; broker fee NPC: база 3%, минимум 1%; официально, обновлено 2026-03): <a href="https://support.eveonline.com/hc/en-us/articles/203218962-Broker-Fee-and-Sales-Tax">support.eveonline.com — Broker Fee and Sales Tax</a> · «Skill Training»: <a href="https://support.eveonline.com/hc/en-us/articles/203217062-Skill-Training">support.eveonline.com — Skill Training</a></li>
+</ul>
+<h3>Дома и транспорт (проверено 2026-12-19)</h3>
+<ul class="src">
+  <li>EVE University wiki: <a href="https://wiki.eveuniversity.org/Wormholes">Wormholes</a>, <a href="https://wiki.eveuniversity.org/Wormhole_sites">Wormhole_sites</a>, <a href="https://wiki.eveuniversity.org/Wormhole_space">Wormhole_space</a>, <a href="https://wiki.eveuniversity.org/Nullsec">Nullsec</a> (список NPC-null регионов), <a href="https://wiki.eveuniversity.org/Filament">Filament</a>, <a href="https://wiki.eveuniversity.org/Hauling">Hauling</a>, <a href="https://wiki.eveuniversity.org/Manufacturing">Manufacturing</a> (налоги джоб: 0,25% NPC + 4% SCC + до 10% владельца), <a href="https://wiki.eveuniversity.org/Planetary_Industry">Planetary_Industry</a>, <a href="https://wiki.eveuniversity.org/Skill_Injector">Skill_Injector</a>, <a href="https://wiki.eveuniversity.org/PLEX">PLEX</a>, <a href="https://wiki.eveuniversity.org/Alpha_clones">Alpha_clones</a>, <a href="https://wiki.eveuniversity.org/Exploration">Exploration</a>, <a href="https://wiki.eveuniversity.org/Medical_Booster">Medical_Booster</a></li>
+  <li>Живой дневник «Solo WH Nomad Journey» (2025-12 → 2026): <a href="https://forums.eveonline.com/t/solo-wh-nomad-journey/503057">forums.eveonline.com/t/solo-wh-nomad-journey/503057</a> · «Solo life in NPC null» (2026-02): <a href="https://forums.eveonline.com/t/solo-life-in-npc-null-what-to-bring/506018">forums.eveonline.com/t/solo-life-in-npc-null-what-to-bring/506018</a> · «How Not to Be Prey, Bittervet Philosophy» (2025-04): <a href="https://forums.eveonline.com/t/how-not-to-be-prey-bittervet-philosophy/483133">forums.eveonline.com/t/how-not-to-be-prey-bittervet-philosophy/483133</a></li>
+  <li>Снимок рынка (PLEX, Large Skill Injector, экстракторы) — Fuzzwork aggregates, Jita 4-4, 2026-12-19: <a href="https://market.fuzzwork.co.uk/aggregates/?station=60003760&amp;types=44992,40519,40520">market.fuzzwork.co.uk/aggregates</a> · актуальные цены сверять на evetycoon.com</li>
+</ul>
+
+<div class="footer-note">
+  <p>Руководство составлено для персонального забега Eveokado-адепта. Режим неофициальный, правила — самоограничения (§10 устава). Император защищает. o7</p>
+</div>
+
+</div>
+
+</body>
+</html>
