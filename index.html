@@ -21,6 +21,21 @@
     --vox-ink:#cbbfa6;
     --ok:#3d9464;
     --warn:#c25a4a;
+    --lb-bg1:#241d14;
+    --lb-bg2:#33281a;
+    --lb-title:#ffd98d;
+    --lb-text:#efe3c8;
+    --lb-motto:#ffcf70;
+    --lb-border:rgba(224,155,26,.35);
+    --lb-quote-bg:rgba(0,0,0,.28);
+    --lb-label:#e09b1a;
+    --lb-quote:#ffe1a3;
+    --lb-who:#cbbfa6;
+    --lb-btn-c:#ffcf70;
+    --lb-btn-border:rgba(224,155,26,.5);
+    --lb-btn-hover:rgba(224,155,26,.15);
+    --lb-badge-b:#d98d00;
+    --lb-badge-t:#ffd98d;
   }
   html.light{
     --ink:#231f1a;
@@ -34,6 +49,21 @@
     --soft-bg:#f4efe2;
     --th-bg:#f1e8d6;
     --vox-ink:#4a3f2f;
+    --lb-bg1:#fffdf8;
+    --lb-bg2:#f1e8d6;
+    --lb-title:#7a5a05;
+    --lb-text:#3d362d;
+    --lb-motto:#8a6205;
+    --lb-border:rgba(138,98,5,.35);
+    --lb-quote-bg:rgba(138,98,5,.06);
+    --lb-label:#8a6205;
+    --lb-quote:#4a3c22;
+    --lb-who:#7a6f5f;
+    --lb-btn-c:#8a6205;
+    --lb-btn-border:rgba(138,98,5,.45);
+    --lb-btn-hover:rgba(138,98,5,.1);
+    --lb-badge-b:#b8860b;
+    --lb-badge-t:#8a6205;
     --ok:#2e7d4f;
     --warn:#a03b2e;
   }
@@ -74,27 +104,28 @@
   .lede{font-size:1.05rem;color:var(--ink-soft);}
   a{color:var(--gold-strong);}
   .lead-block{
-    background:linear-gradient(180deg,#241d14,#33281a);
-    color:#f4e9d2;border-radius:4px;padding:38px 38px 34px;margin:26px 0 40px;
+    background:linear-gradient(180deg,var(--lb-bg1),var(--lb-bg2));
+    color:var(--lb-text);border-radius:4px;padding:38px 38px 34px;margin:26px 0 40px;
     box-shadow:0 8px 24px rgba(60,42,10,.18);
   }
-  .lead-block h1{color:#ffd98d;margin-top:.1em;}
-  .lead-block p{color:#efe3c8;}
+  .lead-block h1{color:var(--lb-title);margin-top:.1em;}
+  .lead-block p{color:var(--lb-text);}
+  .lead-block .badge{background:transparent;border-color:var(--lb-badge-b);color:var(--lb-badge-t);}
   .lead-block .motto{
     font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.02rem;
-    color:#ffcf70;margin:.9em 0 .2em;
+    color:var(--lb-motto);margin:.9em 0 .2em;
   }
   .vox-random{
-    position:relative;border:1px solid rgba(224,155,26,.35);border-radius:3px;
-    padding:20px 24px 14px;margin:1.1em 0 .1em;background:rgba(0,0,0,.28);
+    position:relative;border:1px solid var(--lb-border);border-radius:3px;
+    padding:20px 24px 14px;margin:1.1em 0 .1em;background:var(--lb-quote-bg);
   }
-  .vq-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#e09b1a;font-weight:800;margin-bottom:6px;font-family:-apple-system,"SF Pro Text","Segoe UI",sans-serif;}
-  .vq-text{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:#ffe1a3;}
-  .vq-text::before{content:"«";display:block;font-size:2.4rem;line-height:.55;color:#e09b1a;opacity:.5;margin:4px 0 8px;font-style:normal;}
+  .vq-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lb-label);font-weight:800;margin-bottom:6px;font-family:-apple-system,"SF Pro Text","Segoe UI",sans-serif;}
+  .vq-text{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--lb-quote);}
+  .vq-text::before{content:"«";display:block;font-size:2.4rem;line-height:.55;color:var(--lb-label);opacity:.5;margin:4px 0 8px;font-style:normal;}
   .vq-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;}
-  .vq-who{font-size:.85rem;color:#cbbfa6;}
-  .vq-btn{background:transparent;border:1px solid rgba(224,155,26,.5);color:#ffcf70;border-radius:3px;padding:3px 12px;font-size:.8rem;cursor:pointer;font-family:Georgia,serif;white-space:nowrap;}
-  .vq-btn:hover{background:rgba(224,155,26,.15);}
+  .vq-who{font-size:.85rem;color:var(--lb-who);}
+  .vq-btn{background:transparent;border:1px solid var(--lb-btn-border);color:var(--lb-btn-c);border-radius:3px;padding:3px 12px;font-size:.8rem;cursor:pointer;font-family:Georgia,serif;white-space:nowrap;}
+  .vq-btn:hover{background:var(--lb-btn-hover);}
   .vq-fade{animation:vqfade .45s ease;}
   @keyframes vqfade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
   .badge{
@@ -174,8 +205,7 @@
   .phase .ph-tag{display:none;}
   .phase h4{margin:.1em 0 .5em;font-size:1.15rem;}
   .phase .ph-tag{
-    display:inline-block;background:var(--gold);color:#fff;border-radius:3px;
-    font-size:.8rem;padding:.15em .6em;margin-bottom:.5em;font-weight:800;
+    display:none;
   }
   .done-when{
     background:none;border:none;border-radius:0;
@@ -192,6 +222,11 @@
   .fig-box{fill:var(--card);stroke:var(--line);}
   .fig-box-gold{stroke:var(--gold);}
   .fig-box-dark{fill:#241d14;stroke:#241d14;}
+  html.light .fig-box-dark{fill:#f1e8d6;stroke:#c9a45b;}
+  .fig-hi-t{fill:#ffd98d;}
+  html.light .fig-hi-t{fill:#7a5a05;}
+  .fig-hi-s{fill:#efe3c8;}
+  html.light .fig-hi-s{fill:#4a3f2f;}
   .fig-txt{fill:var(--ink);}
   .fig-sub{fill:var(--ink-soft);}
   .fig-arrow{stroke:var(--gold);}
@@ -236,9 +271,16 @@
       --ink:#231f1a;--ink-soft:#5c5348;--paper:#fff;--card:#fff;
       --gold:#b8860b;--gold-strong:#8a6205;--amber:#d98d00;--line:#e3d9c6;
       --soft-bg:#f4efe2;--th-bg:#f1e8d6;--vox-ink:#4a3f2f;
+      --lb-bg1:#fff;--lb-bg2:#fff;--lb-title:#231f1a;--lb-text:#231f1a;--lb-motto:#4a3f2f;
+      --lb-border:#bbb;--lb-quote-bg:#f4efe2;--lb-label:#4a3f2f;--lb-quote:#231f1a;
+      --lb-who:#5c5348;--lb-btn-c:#4a3f2f;--lb-btn-border:#bbb;--lb-btn-hover:transparent;
+      --lb-badge-b:#bbb;--lb-badge-t:#4a3f2f;
     }
     body{background:#fff;font-size:12.5pt;}
     .theme-btn{display:none;}
+    .fig-box-dark{fill:#fff;stroke:#999;}
+    .fig-hi-t{fill:#8a6205;}
+    .fig-hi-s{fill:#4a3f2f;}
     .toc-rail,#readbar,.vq-btn{display:none;}
     .wrap{max-width:100%;margin:0;padding:0;}
     .lead-block{box-shadow:none;border:1px solid #999;}
@@ -304,10 +346,10 @@
 <div class="wrap">
 
 <div class="lead-block">
-  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">EVE Online</span>
-  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Ironman</span>
-  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Режим «Без Джиты»</span>
-  <span class="badge" style="border-color:#d98d00;color:#ffd98d;background:transparent;">Соло-забег</span>
+  <span class="badge">EVE Online</span>
+  <span class="badge">Ironman</span>
+  <span class="badge">Режим «Без Джиты»</span>
+  <span class="badge">Соло-забег</span>
   <h1>Руководство адепта-одиночки</h1>
   <p class="motto">JITAFREE / IRONMAN: свой темп, свои руки, свой дом — и ни одной закупки в Джите.</p>
   <p>Для игрока, который уже понюхал пороха: пожил в ВХ, покопал в нулях, собрал зоопарк персонажей — и понял, что игра стала управлять им, а не наоборот. Этот документ — устав и карта пути для нового персонажа, который начинает с чистого листа.</p>
@@ -510,8 +552,8 @@
       <text class="fig-sub" x="457" y="84" text-anchor="middle">корабль, фиты</text>
       <line class="fig-arrow" x1="532" y1="67" x2="574" y2="67" stroke-width="2.5" marker-end="url(#arr)"/>
       <rect class="fig-box-dark" x="576" y="36" width="170" height="62" rx="4"/>
-      <text x="661" y="62" text-anchor="middle" font-weight="700" fill="#ffd98d">Ты летаешь</text>
-      <text x="661" y="84" text-anchor="middle" fill="#efe3c8">на своём</text>
+      <text class="fig-hi-t" x="661" y="62" text-anchor="middle" font-weight="700">Ты летаешь</text>
+      <text class="fig-hi-s" x="661" y="84" text-anchor="middle">на своём</text>
       <path class="fig-arrow-dim" d="M457,98 L457,158 L376,158" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
       <text class="fig-sub" x="470" y="152" text-anchor="start" font-size="12.5">излишки</text>
       <rect class="fig-box" x="186" y="132" width="190" height="52" rx="4" stroke-width="2"/>
@@ -626,8 +668,8 @@
   <svg viewBox="0 0 780 330" role="img" aria-label="Лестница фаз адепта">
     <g font-size="15" class="fig-txt" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
       <rect class="fig-box-dark" x="260" y="14" width="500" height="36" rx="4"/>
-      <text x="278" y="37" font-weight="700" fill="#ffd98d">VII · Аскеза (по желанию)</text>
-      <text x="525" y="37" fill="#efe3c8" font-size="13.5">— гранд-ритуал</text>
+      <text class="fig-hi-t" x="278" y="37" font-weight="700">VII · Аскеза (по желанию)</text>
+      <text class="fig-hi-s" x="525" y="37" font-size="13.5">— гранд-ритуал</text>
       <rect class="fig-box" x="220" y="58" width="500" height="36" rx="4" stroke-width="2"/>
       <text x="238" y="81" font-weight="700">VI · Дальние земли</text>
       <text class="fig-sub" x="400" y="81" font-size="13.5">— освоение дома</text>
