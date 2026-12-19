@@ -194,14 +194,14 @@
   .step-head{display:flex;align-items:center;gap:12px;margin-bottom:.3em;}
   .step-head .s-title{font-weight:800;font-size:1.08rem;}
   .phase{
-    margin:2.2em 0;page-break-inside:avoid;
+    margin:1.6em 0;page-break-inside:avoid;
   }
   .phase::before{
     content:attr(data-num);float:left;
-    font-family:Georgia,"Times New Roman",serif;font-size:3.3rem;line-height:.95;
-    color:var(--gold);margin:6px 20px 0 0;
+    font-family:Georgia,"Times New Roman",serif;font-size:2.5rem;line-height:.95;
+    color:var(--gold);margin:3px 14px 0 0;
   }
-  .phase h4{margin:0 0 .4em;}
+  .phase h4{margin:0 0 .3em;font-size:1.1rem;}
   .phase .ph-tag{display:none;}
   .phase h4{margin:.1em 0 .5em;font-size:1.15rem;}
   .phase .ph-tag{
@@ -209,9 +209,10 @@
   }
   .done-when{
     background:none;border:none;border-radius:0;
-    border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:1.1em 0 0;
+    border-left:2px solid var(--gold);padding:0 0 0 14px;margin:.8em 0 0;
   }
-  .done-when .dw-title{font-weight:700;color:var(--gold-strong);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .4em;}
+  .done-when .dw-title{font-weight:700;color:var(--gold-strong);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .3em;}
+  .done-when li{margin:.22em 0;}
   .note{
     font-size:.92rem;color:var(--ink-soft);background:none;border:none;border-radius:0;
     border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:1em 0;
@@ -677,13 +678,13 @@
       <text x="198" y="125" font-weight="700">V · Первый дом</text>
       <text class="fig-sub" x="356" y="125" font-size="13.5">— выбор и переезд</text>
       <rect class="fig-box" x="140" y="146" width="500" height="36" rx="4" stroke-width="2"/>
-      <text x="158" y="169" font-weight="700">IV · Хозяин ханга</text>
+      <text x="158" y="169" font-weight="700">IV · Хозяин ангара</text>
       <text class="fig-sub" x="334" y="169" font-size="13.5">— полный цикл «сам»</text>
       <rect class="fig-box" x="100" y="190" width="500" height="36" rx="4" stroke-width="2"/>
       <text x="118" y="213" font-weight="700">III · Дробь и пламя</text>
       <text class="fig-sub" x="292" y="213" font-size="13.5">— L2–L3, первая PI-колония</text>
       <rect class="fig-box" x="60" y="234" width="500" height="36" rx="4" stroke-width="2"/>
-      <text x="78" y="257" font-weight="700">II · Копарь</text>
+      <text x="78" y="257" font-weight="700">II · Копатель</text>
       <text class="fig-sub" x="210" y="257" font-size="13.5">— первый сваренный корабль</text>
       <rect class="fig-box" x="20" y="278" width="500" height="36" rx="4" stroke-width="2"/>
       <text x="38" y="301" font-weight="700">I · Послушник</text>
@@ -709,7 +710,7 @@
 </div>
 <div class="phase" data-num="II">
   <span class="ph-tag">Фаза II</span>
-  <h4>Копарь</h4>
+  <h4>Копатель</h4>
   <p>Добыча как ремесло: от руды до первого предмета, сваренного из своих минералов.</p>
   <div class="done-when">
     <div class="dw-title">Done, когда</div>
@@ -735,7 +736,7 @@
 </div>
 <div class="phase" data-num="IV">
   <span class="ph-tag">Фаза IV</span>
-  <h4>Хозяин ханга</h4>
+  <h4>Хозяин ангара</h4>
   <p>Полный цикл самодостаточности: аммо, дроны, фиты — из своих материалов.</p>
   <div class="done-when">
     <div class="dw-title">Done, когда</div>
@@ -947,7 +948,7 @@
     ["В смерти долг не заканчивается — в клоне начинается заново.","Наставления о возрождении"],
     ["Ересь начинается с покупки готового.","Кредо адепта-одиночки"],
     ["Копай, пока горит лампа на ЭКУ.","Песнь майнера Мехатура"],
-    ["Пустой трюм — пустая душа.","Изречение Копаря"],
+    ["Пустой трюм — пустая душа.","Изречение Копателя"],
     ["Болтер — аргумент; дроны — терпение.","Тактика Слуг Императора"],
     ["Псайкер управляет марионетками. Адепт управляет собой.","Из писем Отшельника"],
     ["Руда прощает всё, кроме лени.","Литургия астрогеологии"],
@@ -963,7 +964,7 @@
     ["Джита видит твой ISK. Император видит твои руки.","Проповедь против Гидры"],
     ["Тысяча ордеров не собьют штурмана, идущего своим курсом.","Изречение Штурмана"],
     ["Очисти обзор от нейтралов — очистишь душу от страха.","Наставления Дозорного"],
-    ["Дрон без приказа — просто металл. Адепт без устава — просто ISK.","Афоризмы Хозяина Ханга"],
+    ["Дрон без приказа — просто металл. Адепт без устава — просто ISK.","Афоризмы Хозяина Ангара"],
     ["POCO берёт налог. Время берёт всё остальное. Веди дневник.","Планетарные кантикулы"],
     ["Императору нужна пехота. Фронтиру — копатели. Копай.","Военный устав Тихого Часа"],
     ["Еретик спешит. Адепт качает скиллы.","Кредо Очереди"],
