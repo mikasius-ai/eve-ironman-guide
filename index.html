@@ -217,6 +217,17 @@
     font-size:.92rem;color:var(--ink-soft);background:none;border:none;border-radius:0;
     border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:1em 0;
   }
+  .track{margin:1.7em 0;}
+  .track h4{
+    margin:0 0 .55em;font-size:.85rem;color:var(--gold-strong);
+    text-transform:uppercase;letter-spacing:.1em;
+  }
+  .track ul{margin:0;padding-left:1.35em;}
+  .track li{margin:.32em 0;}
+  .term{border-bottom:1px dashed var(--gold);cursor:help;}
+  .term::after{content:"?";font-size:.6em;color:var(--gold-strong);margin-left:2px;vertical-align:super;font-weight:700;}
+  #tip{position:fixed;z-index:1001;max-width:320px;background:var(--card);border:1px solid var(--gold);border-radius:4px;padding:10px 14px;font-size:.85rem;line-height:1.5;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .15s;}
+  #tip.on{opacity:1;}
   .figure{margin:2.2em 0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:4px;}
   .figure svg{width:100%;height:auto;max-width:100%;display:block;}
   .figure figcaption{font-size:.9rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
@@ -283,6 +294,9 @@
     .fig-box-dark{fill:#fff;stroke:#999;}
     .fig-hi-t{fill:#8a6205;}
     .fig-hi-s{fill:#4a3f2f;}
+    .term{border-bottom:none;}
+    .term::after{content:none;}
+    #tip{display:none;}
     .toc-rail,#readbar,.vq-btn{display:none;}
     .wrap{max-width:100%;margin:0;padding:0;}
     .lead-block{box-shadow:none;border:1px solid #999;}
@@ -574,7 +588,7 @@
   <li><strong>Продавай пакетно.</strong> Излишки копятся в анклаве и разом выносятся на рынок — не бегать за каждым минералом (правило анти-ерунды).</li>
   <li><strong>LP — это NPC-магазин.</strong> Амаррский LP-store: лазерные кристаллы, Connections-скиллбуки, фракционные модули и боеприпасы. Курс самопроверки: оффер должен быть «не дешевле 1 000 ISK за LP» (проверяй калькулятором Fuzzwork или DaOpa). Умения Security/Distribution/Mining Connections дают +10% LP за уровень — дешёвый скилл, дорогая отдача.</li>
   <li><strong>Контракты — по рыночной цене.</strong> Если на станции нет рынка, выноси лут контрактом — но по цене, за которую купил бы посторонний.</li>
-  <li><strong>Налоги помни всегда.</strong> SCC sales tax — 7,5% с продаж (после повышения 2025-03); Accounting до V снижает до 3,37% — первый торговый скилл в очереди. Broker fee на NPC-станциях: база 3%, Broker Relations V → 1,5% (жёсткий минимум 1%). На структурах игроков — 0,5% NPC-часть + сколько поставил владелец: читать перед доковкой.</li>
+  <li><strong>Налоги помни всегда.</strong> SCC sales tax — 7,5% с продаж (после повышения 2025-03); Accounting до V снижает до 3,37% — первый торговый скилл в очереди. Broker fee на NPC-станциях: база 3%, Broker Relations V → 1,5% (жёсткий минимум — 100 ISK). На структурах игроков — 0,5% NPC-часть + сколько поставил владелец: читать перед доковкой.</li>
   <li><strong>BPO — у NPC-продавцов.</strong> T1-оригиналы продаются на рынке NPC-ордерами (срок 300+ дней) в разделе Blueprints. Нет в твоём регионе — ищи в соседнем: их «рассыпали» по разным регионам намеренно.</li>
 </ol>
 
@@ -602,15 +616,59 @@
 <h2 id="ch7"><span class="num">7</span>Прокачка по фазам</h2>
 <p class="lede">Умения качаются в приоритете «что открывает следующий ритм». Не спидран всех веток — очередь из 3–5 умений текущей фазы.</p>
 
-<ol>
-  <li><strong>Мининг-трек (фазы I–II):</strong> Mining Frigate I → Mining IV + Astrogeology IV (+40% к добыче) → Mining Barge I (баржа «после недели трейнинга», выход вдвое выше Venture) → дроны до V со временем (Mining Drone Operation +5%/lvl), CPU Management — когда появятся Mining Upgrades.</li>
-  <li><strong>Лазерный трек (фазы I–IV):</strong> Gunnery V, Small → Medium Energy Turret (+5% урона за уровень; пререквизиты Gunnery III, SET III). Саппорты: Controlled Bursts (−5% капы/lvl — «vital» для лазеров), Motion Prediction и Rapid Firing до IV, Sharpshooter под дальность, позже Surgical Strike. Корпуса: Punisher → Coercer → Omen → Harbinger; миссии: L1 — фрегат, L2 — крейсер, L3 — батлкруизер.</li>
-  <li><strong>Торговый минимум:</strong> Accounting (налог 7,5% → 3,37%), Broker Relations (3% → 1,5%), Marketing — когда надоест стоять у станции для ордеров.</li>
-  <li><strong>PI-трек (фаза III, только Omega):</strong> Remote Sensing I (без него нет скана) → Interplanetary Consolidation II–III (планета за уровень, максимум 6) → Command Center Upgrades I–II → Planetology / Advanced Planetology для точного скана планет.</li>
-  <li><strong>Индустрия (фазы II–IV):</strong> Industry и Production Efficiency — по мере появления BPO; Mass Production и Advanced Mass Production — когда верфь начнёт простаивать.</li>
-  <li><strong>Социальный бонус:</strong> Security Connections (LP +10%/lvl) и Connections — standings растут быстрее, налог рефайна тает.</li>
-</ol>
-<div class="note">Потолки Alpha, если решишь на месяц сесть на «скудный паёк» канона: миссии до L3, планетарки нет вовсе, Large Energy Turret не выше IV. Полный цикл «сам» — Omega-история.</div>
+<div class="track">
+  <h4>Добыча · фазы I–II</h4>
+  <ul>
+    <li><span class="term" data-term="Spaceship Command">Spaceship Command</span> — база пилотирования, без неё не сядешь даже в Venture;</li>
+    <li><span class="term" data-term="Mining IV">Mining IV</span> и <span class="term" data-term="Astrogeology IV">Astrogeology IV</span> — вместе дают +40% к добыче;</li>
+    <li><span class="term" data-term="Mining Barge">Mining Barge</span> — шахтёрская баржа: добыча в разы выше Venture, доступна после недели прокачки;</li>
+    <li><span class="term" data-term="Pioneer">Pioneer</span> — эсминец добычи: мостик между Venture и баржей, доступен даже Alpha;</li>
+    <li><span class="term" data-term="Mining Drone Operation">Mining Drone Operation</span> и <span class="term" data-term="Mining Upgrades">Mining Upgrades</span> — шахтёрские дроны и апгрейды, когда появится запас процессора.</li>
+  </ul>
+</div>
+<div class="track">
+  <h4>Стрельба · фазы I–IV</h4>
+  <ul>
+    <li><span class="term" data-term="Gunnery">Gunnery</span> — ускоряет турели, учим до пятого уровня;</li>
+    <li><span class="term" data-term="Small Energy Turret">Small Energy Turret</span>, затем <span class="term" data-term="Medium Energy Turret">Medium Energy Turret</span> — каждая даёт +5% урона за уровень;</li>
+    <li>Саппорты: <span class="term" data-term="Controlled Bursts">Controlled Bursts</span> — экономит энергию, <span class="term" data-term="Motion Prediction">Motion Prediction</span> и <span class="term" data-term="Rapid Firing">Rapid Firing</span> до четвёртого уровня, <span class="term" data-term="Sharpshooter">Sharpshooter</span> под дальность;</li>
+    <li>Корпуса: Punisher → Coercer → Omen → Harbinger — боёвка от миссий первого уровня до третьего.</li>
+  </ul>
+</div>
+<div class="track">
+  <h4>Торговля · фазы I–IV</h4>
+  <ul>
+    <li><span class="term" data-term="Accounting">Accounting</span> — налог с продаж 7,5% → 3,37%;</li>
+    <li><span class="term" data-term="Broker Relations">Broker Relations</span> — комиссия рынка 3% → 1,5%;</li>
+    <li><span class="term" data-term="Marketing">Marketing</span> — ордера с расстояния, без визитов на станцию.</li>
+  </ul>
+</div>
+<div class="track">
+  <h4>Планетарка · фаза III, только Omega</h4>
+  <ul>
+    <li><span class="term" data-term="Remote Sensing">Remote Sensing</span> — без него не отсканируешь планеты;</li>
+    <li><span class="term" data-term="Interplanetary Consolidation">Interplanetary Consolidation</span> — +1 планета за уровень, максимум шесть;</li>
+    <li><span class="term" data-term="Command Center Upgrades">Command Center Upgrades</span> — командные центры выше уровнем;</li>
+    <li><span class="term" data-term="Planetology">Planetology</span> и <span class="term" data-term="Advanced Planetology">Advanced Planetology</span> — точный скан планет.</li>
+  </ul>
+</div>
+<div class="track">
+  <h4>Верфь · фазы II–IV</h4>
+  <ul>
+    <li><span class="term" data-term="Industry">Industry</span> — работы фабрик идут быстрее за уровень, по мере появления чертежей;</li>
+    <li><span class="term" data-term="Mass Production">Mass Production</span> и <span class="term" data-term="Advanced Mass Production">Advanced Mass Production</span> — параллельные работы, когда верфь начнёт простаивать;</li>
+    <li><span class="term" data-term="Reprocessing">Reprocessing</span> и <span class="term" data-term="Reprocessing Efficiency">Reprocessing Efficiency</span> — больше минералов из той же руды.</li>
+  </ul>
+</div>
+<div class="track">
+  <h4>Социальное · фазы I–IV</h4>
+  <ul>
+    <li><span class="term" data-term="Security Connections">Security Connections</span> — +10% награды LP за уровень;</li>
+    <li><span class="term" data-term="Connections">Connections</span> — стояния растут на 4% эффективнее за уровень, налог переработки тает;</li>
+    <li><span class="term" data-term="Drones">Drones</span> — дроны для добычи и боя, со временем до пятого уровня.</li>
+  </ul>
+</div>
+<div class="note">Потолки Alpha, если решишь на месяц сесть на «скудный паёк» канона: миссии до третьего уровня, планетарки нет вовсе, Large Energy Turret не выше четвёртого. Полный цикл «сам» — Omega-история.</div>
 
 <!-- ============ CH 8 ============ -->
 <h2 id="ch8"><span class="num">8</span>Выбор дома: развилка</h2>
@@ -683,7 +741,7 @@
       <text class="fig-sub" x="334" y="169" font-size="13.5">— полный цикл «сам»</text>
       <rect class="fig-box" x="100" y="190" width="500" height="36" rx="4" stroke-width="2"/>
       <text x="118" y="213" font-weight="700">III · Дробь и пламя</text>
-      <text class="fig-sub" x="292" y="213" font-size="13.5">— L2–L3, первая PI-колония</text>
+      <text class="fig-sub" x="292" y="213" font-size="13.5">— миссии 2–3 уровня, планетарная колония</text>
       <rect class="fig-box" x="60" y="234" width="500" height="36" rx="4" stroke-width="2"/>
       <text x="78" y="257" font-weight="700">II · Копатель</text>
       <text class="fig-sub" x="210" y="257" font-size="13.5">— первый сваренный корабль</text>
@@ -725,13 +783,13 @@
 <div class="phase" data-num="III">
   <span class="ph-tag">Фаза III</span>
   <h4>Дробь и пламя</h4>
-  <p>Боевой и планетарный контур: миссии на повышение, LP-store как магазин, первая PI-колония.</p>
+  <p>Боевой и планетарный контур: миссии на повышение, LP-store как магазин, первая планетарная колония.</p>
   <div class="done-when">
     <div class="dw-title">Done, когда</div>
     <ul>
       <li>доступ к миссиям уровня L3;</li>
       <li>первая покупка за LP (скиллбук или корабль);</li>
-      <li>PI-колония работает полный цикл, излишки проданы вне пятёрки.</li>
+      <li>Планетарная колония работает полный цикл, излишки проданы вне пятёрки.</li>
     </ul>
   </div>
 </div>
@@ -856,6 +914,7 @@
   <div class="g-pair"><dt>Мунматы</dt><dd>moon materials — лунные материалы; отдельная магистраль добычи, «лунный календарь».</dd></div>
   <div class="g-pair"><dt>Бубль (бубли, бабл)</dt><dd>силовая сфера, не дающая кораблю отварпать; «забублить» — поставить бубль. «Бубли» — так их зовут в Либрариуме, «бубль/бабл» — в словаре сообщества.</dd></div>
   <div class="g-pair"><dt>Врек</dt><dd>обломки погибшего корабля в космосе; можно залутать или разобрать на сальваг. У адепта лутаются только свои вреки (§1, канон JITAFREE).</dd></div>
+  <div class="g-pair"><dt>Сальваг</dt><dd>разбор обломков кораблей на трофейные детали — простой доход новичка, ускоряется дронами-сальвагерами.</dd></div>
   <div class="g-pair"><dt>Бука / пин</dt><dd>сохранённая точка в космосе (bookmark); на буку можно наварпать. «Обзорка» — бука, с которой осматривают гейт или док издали.</dd></div>
   <div class="g-pair"><dt>Инвуля</dt><dd>модуль повышенных резистов щитов (бывший Invulnerability Field); «под инвулей» — с включённой защитой.</dd></div>
   <div class="g-pair"><dt>Лопата / баржа</dt><dd>майнерский корабль; кто на лопате — тот копает.</dd></div>
@@ -867,12 +926,15 @@
   <div class="g-pair"><dt>ПСАЙКЕР</dt><dd>игрок, управляющий множеством персонажей (психикер в терминах лора); в забеге адепт — не он.</dd></div>
   <div class="g-pair"><dt>Филамент</dt><dd>«нить» — ключ-предмет: активировал и переместился. Ведёт в замкнутые миры (АБИССАЛ), а Needlejack-вариант — в случайные нули.</dd></div>
   <div class="g-pair"><dt>Клаймовые</dt><dd>нулевые регионы под контролем клаймовых альянсов (например, Outer Passage).</dd></div>
-  <div class="g-pair"><dt>POCO</dt><dd>планетарный командный центр — станция на планете, через которую работает PI; налог POCO — часть экономики планетарки.</dd></div>
+  <div class="g-pair"><dt>POCO</dt><dd>орбитальная таможня планеты (Customs Office): через неё планетарка ввозит и вывозит продукцию; налог POCO — часть экономики планетарки.</dd></div>
   <div class="g-pair"><dt>Стендинг</dt><dd>«отношение» NPC-корпораций и фракций к тебе; от него зависят доступ к агентам, налог рефайна и курс LP. В обиходе — «стенды».</dd></div>
   <div class="g-pair"><dt>LP</dt><dd>очки лояльности от NPC-корпораций; магазин LP — легальный «NPC-рынок» вне уставных запретов.</dd></div>
   <div class="g-pair"><dt>BPO / BPC</dt><dd>чертёж-оригинал (купи раз — вари всегда) и чертёж-копия (ограниченное число прогонов).</dd></div>
   <div class="g-pair"><dt>D-scan</dt><dd>направленный скан — панель мгновенного обзора системы; в русском сообществе — «подскан». Глаза одиночки.</dd></div>
   <div class="g-pair"><dt>Аномалька</dt><dd>аномалия — «база» неписи, находится бортовым сканером; аномальки живут в открытом космосе, без разгонных ворот (в отличие от дедспейса). Боевые аномальки с пиратами — хлеб крабства.</dd></div>
+  <div class="g-pair"><dt>Дедспейс</dt><dd>закрытый космос миссий: вход через ускорительные гейты, изнутри варпа нет; дроп обычно жирнее.</dd></div>
+  <div class="g-pair"><dt>Тэкл</dt><dd>удержание цели: скрамблер или дисраптор не дают уйти в варп, стазис-луч замедляет. Основа ловли и PvP.</dd></div>
+  <div class="g-pair"><dt>Флаг агрессии</dt><dd>пометка за стрельбу в хайсеке: жёлтая (подозреваемый) и красная (криминал — за неё бьёт Конкорд).</dd></div>
 </dl>
 
 <!-- ============ APP C ============ -->
@@ -1008,6 +1070,136 @@
   }
   if(b){b.addEventListener('click',pick);}
   pick();
+})();
+</script>
+
+<script>
+(function(){
+  var TERMS={
+    "Spaceship Command":"Умение: +2% к манёвренности корабля за уровень — быстрее разворачивается и уходит в варп.",
+    "Mining":"Умение: +5% к количеству добываемой руды за уровень.",
+    "Mining IV":"Умение Mining на четвёртом уровне — часть плана «+40% к добыче» вместе с Astrogeology.",
+    "Astrogeology":"Умение: +5% к количеству руды за уровень; работает вместе с Mining.",
+    "Astrogeology IV":"Умение Astrogeology на четвёртом уровне — вторая половина плана «+40% к добыче».",
+    "Mining Barge":"Умение: открывает шахтёрские баржи — добыча вдвое выше фрегата.",
+    "Mining Drone Operation":"Умение: +5% к добыче шахтёрских дронов за уровень.",
+    "Mining Upgrades":"Модули-апгрейды добычи: больше руды за цикл, но требуют больше процессора.",
+    "CPU Management":"Умение: +5% к ресурсам процессора корабля за уровень.",
+    "Gunnery":"Умение: турели стреляют на 2% чаще за уровень.",
+    "Small Energy Turret":"Умение: +5% урона малых лазеров за уровень.",
+    "Medium Energy Turret":"Умение: +5% урона средних лазеров за уровень.",
+    "Controlled Bursts":"Умение: −5% расхода энергии (капы) лазерами за уровень.",
+    "Motion Prediction":"Умение: +5% к наведению турелей за уровень — легче бить движущиеся цели.",
+    "Rapid Firing":"Умение: +4% к скорости стрельбы за уровень.",
+    "Sharpshooter":"Умение: +5% к оптимальной дальности за уровень.",
+    "Security Connections":"Умение: +10% награды LP за уровень у агентов отдела безопасности; на стояния не влияет.",
+    "Connections":"Умение: +4% к эффективному стоянию с NPC-корпорациями за уровень — агенты открываются раньше.",
+    "Distribution Connections":"Умение: +10% награды LP за уровень в карьере курьера.",
+    "Mining Connections":"Умение: +10% награды LP за уровень в карьере добытчика.",
+    "Security/Distribution/Mining Connections":"Три умения-«связи»: каждое даёт +10% награды LP за уровень.",
+    "Accounting":"Умение: −11% к налогу с продаж за уровень (7,5% → 3,37% на пятом).",
+    "Broker Relations":"Умение: −0,3% комиссии за уровень (3% → 1,5% на пятом); минимум — 100 ISK.",
+    "Marketing":"Умение: выставлять рыночные ордера на расстоянии от станции.",
+    "Remote Sensing":"Умение: без него нельзя сканировать планеты для планетарки.",
+    "Interplanetary Consolidation":"Умение: +1 планета для планетарки за уровень, максимум шесть.",
+    "Command Center Upgrades":"Умение: командные центры на планетах более высокого уровня.",
+    "Planetology":"Умение: скан планет показывает ресурсы точнее.",
+    "Advanced Planetology":"Умение: максимальная детализация планетарного скана.",
+    "Industry":"Умение: −4% к времени производства за уровень.",
+    "Production Efficiency":"Умения в современной игре нет — с 2014 года это Advanced Industry; материалы экономит уровень ME чертежа.",
+    "Mass Production":"Умение: +1 одновременная работа на фабриках за уровень.",
+    "Advanced Mass Production":"Умение: ещё больше параллельных работ за уровень.",
+    "Reprocessing":"Умение: +3% минералов из переработки за уровень.",
+    "Reprocessing Efficiency":"Умение: +2% минералов из переработки за уровень.",
+    "Corporation Management":"Умение руководителя корпорации: +20 к лимиту членов за уровень.",
+    "Drones":"Умение: +1 управляемый дрон за уровень — база дрона-работы.",
+    "Venture":"Фрегат добычи: выдаётся бесплатно в карьерке, трюм 5000 м³, вырваться легче.",
+    "Punisher":"Амаррский фрегат: броневой лазерник — первый боевой корабль адепта.",
+    "Coercer":"Амаррский эсминец: восемь турелей — огневая мощь не по размеру.",
+    "Omen":"Амаррский крейсер: середина боевой лестницы.",
+    "Harbinger":"Амаррский батлкруизер: тяжёлые лазеры и дроны.",
+    "Blockade Runner":"Транспорт-невидимка: огромный трюм при манёвренности фрегата.",
+    "Deep Space Transport":"Тяжёлый транспорт: возит анклавы целиком, крепкий танк.",
+    "Tornado/Naga/Talos":"Три альфа-снайпера: так ганкарские флоты одним залпом ломают транспорты.",
+    "POS":"POS — игроком управляемая звёздная база (Starbase): контрольная башня — дом там, где нет станций.",
+    "ПОС":"Звёздная база игрока — дом в системах без станций.",
+    "Athanor":"Лунный рефайнери: добыча и переработка с выходом 51%.",
+    "Tatara":"Старшая ступень лунной переработки: выход 52%.",
+    "POCO":"Орбитальная таможня планеты (Customs Office): через неё ввоз и вывоз продукции планетарки.",
+    "HyperNet":"Внутриигровая лотерея на ISK; в каноне железных забегов — запрещена.",
+    "Omega":"Платная подписка: полная прокачка, планетарка и все корабли.",
+    "Alpha":"Бесплатный клон: планетарки нет, T2-кораблей нет, умения ограничены по уровням.",
+    "Pioneer":"Эсминец добычи ORE — мостик между Venture и баржами: доступен даже Alpha.",
+    "Тэкл":"Удержание цели: скрамблер или дисраптор не дают уйти в варп, стазис замедляет.",
+    "Дедспейс":"Закрытый космос миссий: вход через ускорительные гейты, изнутри варпа нет.",
+    "Сальваг":"Разбор обломков кораблей на трофейные детали — простой доход новичка.",
+    "Флаг агрессии":"Пометка за стрельбу в хайсеке: жёлтая (подозреваемый) и красная (криминал — бьёт Конкорд).",
+    "PLEX":"Игровой предмет: 500 штук оплачивают месяц Omega.",
+    "ISK":"Валюта EVE: Interstellar Kredits.",
+    "warp core":"Варп-ядро: +1 к шансу вырваться из захватившего тебя тэкла.",
+    "covert cloak":"Ковровый клок: невидимость, пока корабль не начал разгон.",
+    "нуллификатор":"Модуль-защита от бублей: нужен, чтобы варпаться внутри пузыря.",
+    "Needlejack-филамент":"Филамент в случайную нулевую систему — рулетка для смелых.",
+    "Thera/Turnur":"Системы-«чёрные ходы» с общими закладками картографов.",
+    "Signal Cartel":"Мирная корпорация картографов: публикует закладки для всех.",
+    "Militia Office":"Офис ополчения на станции: один клик — и ты в фракционных войнах.",
+    "24th Imperial Crusade":"Амаррское ополчение в терминах NPC-корпорации.",
+    "Uedama":"Хай-сек система на маршруте Джита — Amarr: самая ганкуемая точка.",
+    "Exordium":"Нейтральный стартовый регион новичков (с июня 2026).",
+    "Ichorah → Mehatoor":"Одноразовый шипкастер: из Exordium в сердце Империи.",
+    "стенды":"Стояния: отношение фракций и корпораций к тебе.",
+    "C1":"Вормхол первого класса: самый тихий и бедный.",
+    "C2":"Вормхол второго класса: два постоянных входа, дом соло-жителя.",
+    "C3":"Вормхол третьего класса: доход выше, риски выше.",
+    "C4":"Вормхол четвёртого класса: тяжёлый для соло.",
+    "C5":"Вормхол пятого класса: флотовые доходы и капиталы.",
+    "C6":"Вормхол шестого класса: самый опасный и самый жирный.",
+    "статик":"Постоянный вход вормхола: коллапсится и появляется в той же системе.",
+    "аномальки":"Аномалии с базами неписи в открытом космосе; боевые — с пиратами.",
+    "бубли":"Варп-пузыри: не дают варпаться, пока не выйдешь из сферы.",
+    "бубль":"Варп-пузырь: не даёт варпаться, пока не выйдешь из сферы.",
+    "филаменты":"Ключи-«нити»: активировал — переместился (в нули или абиссал).",
+    "фракционные войны":"ПвП ополчений: вечная борьба фракций за территории.",
+    "фракционных войн":"ПвП ополчений: вечная борьба фракций за территории.",
+    "планетарка":"Планетарная промышленность (PI): производство с поверхностей планет.",
+    "LP":"Очки лояльности NPC-корпораций: валюта их магазина."
+  };
+  var keys=Object.keys(TERMS).sort(function(a,b){return b.length-a.length;});
+  var queue=[],wraps={},MAXPER=4,SAFETY=4000,done=0;
+  var walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT,null,false);
+  var tn;while((tn=walker.nextNode())){queue.push(tn);}
+  while(queue.length&&done<SAFETY){
+    var node=queue.shift(),txt=node.nodeValue,p=node.parentElement;
+    if(!p||!txt||txt.length<4)continue;
+    if(p.closest('.term')||p.closest('svg')||p.closest('script,style,th')||p.closest('.toc-rail,.toc,.vox,.lead-block,#vqText,#appa,#appb,#appc')||/^(H[1-4]|TH)$/.test(p.tagName))continue;
+    var cnt=wraps[[p.tagName,p.previousElementSibling?0:1]]||0;
+    var perEl=p.__tw||0;if(perEl>=MAXPER)continue;
+    var best=null;
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i],idx=txt.indexOf(k);
+      if(idx>-1&&(!best||idx<best.idx||(idx===best.idx&&k.length>best.k.length)))best={k:k,idx:idx};
+    }
+    if(!best)continue;
+    p.__tw=perEl+1;done++;
+    var span=document.createElement('span');span.className='term';span.setAttribute('data-term',best.k);span.textContent=best.k;
+    node.nodeValue=txt.slice(best.idx+best.k.length);
+    p.insertBefore(document.createTextNode(txt.slice(0,best.idx)),node);
+    p.insertBefore(span,node);
+    queue.push(node);
+  }
+  var tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+  function show(t){
+    var d=TERMS[t.getAttribute('data-term')];if(!d)return;
+    tip.textContent=d;tip.classList.add('on');
+    var r=t.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+    var x=Math.max(8,Math.min(r.left+r.width/2-tw/2,window.innerWidth-tw-8));
+    var y=r.top-th-10;if(y<8)y=r.bottom+10;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest('.term');if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('.term'))hide();});
+  document.addEventListener('click',function(e){var t=e.target.closest('.term');if(t){show(t);e.stopPropagation();}else hide();});
 })();
 </script>
 
